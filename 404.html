@@ -7,6 +7,8 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#1b5e20">
 <link rel="icon" href="/favicon.png" type="image/png">
+<link rel="manifest" href="/manifest.webmanifest">
+<script>(function(){try{var t=localStorage.getItem("njp-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(_){}})();</script>
 <link rel="stylesheet" href="/css/site.css">
 <script src="/js/site-app.js" defer></script>
 </head>
@@ -19,16 +21,15 @@
 </header>
 <main class="wrap">
   <h1>페이지를 찾을 수 없습니다</h1>
-  <p class="lead">주소가 바뀌었거나 없는 페이지입니다. 아래에서 원하는 내용을 찾아보세요.</p>
-  <ul>
-    <li><a href="/">주택담보대출 한도가 정해지는 방식</a></li>
-    <li><a href="/stress-dsr/">스트레스 DSR 계산기</a></li>
-    <li><a href="/acquisition-cost/">취득세·부대비용 계산기</a></li>
-    <li><a href="/prepayment/">중도상환수수료 계산기</a></li>
-    <li><a href="/refinance/">대환대출 계산기</a></li>
-    <li><a href="/guide/">내집마련 대출 가이드</a></li>
-    <li><a href="/about/">내집플랜 소개</a></li>
-  </ul>
+  <p class="lead">주소가 바뀌었거나 없는 페이지입니다. 아래 계산기와 가이드에서 원하는 내용을 찾아보세요.</p>
+  <div class="tools grid-2">
+    <a class="tool" href="/stress-dsr/"><span class="tool-tag">한도 확인</span><h2>스트레스 DSR 계산기 →</h2><p>연소득·주택 가격별 최대 대출 가능액 계산</p></a>
+    <a class="tool" href="/loan/"><span class="tool-tag">월 상환액</span><h2>대출 이자·월 상환액 계산기 →</h2><p>원리금균등·원금균등 월 납입액과 총이자 계산</p></a>
+    <a class="tool" href="/acquisition-cost/"><span class="tool-tag">세금·복비</span><h2>취득세·부대비용 계산기 →</h2><p>매매가별 세금·중개보수와 필요 대출액 계산</p></a>
+    <a class="tool" href="/prepayment/"><span class="tool-tag">목돈 상환</span><h2>중도상환수수료 계산기 →</h2><p>원금 조기 상환 시 수수료 vs 이자 절감 비교</p></a>
+    <a class="tool" href="/refinance/"><span class="tool-tag">갈아타기</span><h2>대환대출 손익 계산기 →</h2><p>금리 갈아타기 순절감과 비용 회수 기간 계산</p></a>
+    <a class="tool" href="/guide/"><span class="tool-tag">해설 표</span><h2>내집마련 대출 가이드 →</h2><p>2026년 규제 기준 연봉·집값별 계산 가이드 23편</p></a>
+  </div>
 </main>
 </body>
 </html>

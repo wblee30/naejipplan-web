@@ -2,6 +2,7 @@
 // 1주택 유상취득 일반 세율 기준이며 다주택·법인 중과는 반영하지 않는다.
 
 export const costsAsOf = '2026-10 기준';
+export const costsVerifiedAt = '2026-10-01';
 
 /// 생애최초 주택 취득세 감면: 취득가 12억원 이하, 최대 200만원 (2028.12.31까지)
 export const firstTimeReductionPriceLimit = 1200000000;

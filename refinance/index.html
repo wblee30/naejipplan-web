@@ -11,11 +11,15 @@
 <meta property="og:description" content="수수료·부대비용을 뺀 갈아타기 순절감과 비용 회수 기간 계산">
 <meta property="og:url" content="https://naejipplan.com/refinance/">
 <meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://naejipplan.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1b5e20">
 <meta name="google-adsense-account" content="ca-pub-7787037944336770">
 <link rel="icon" href="/favicon.png" type="image/png">
+<link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="내집플랜">
+<script>(function(){try{var t=localStorage.getItem("njp-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(_){}})();</script>
 <link rel="stylesheet" href="/css/site.css">
 <script type="application/ld+json">
 {
@@ -34,7 +38,7 @@
 </script>
 <script src="/js/site-app.js" defer></script>
 </head>
-<body>
+<body class="calc-page">
 <header class="site">
   <div class="bar">
     <a class="logo" href="/">내집플랜</a>
@@ -42,71 +46,93 @@
   </div>
 </header>
 
-<main class="wrap">
-  <h1>대환대출 계산기</h1>
-  <p class="lead">지금 대출을 더 낮은 금리로 갈아타면 이득일까요? 줄어드는 이자에서 중도상환수수료와 부대비용을 빼 순절감액을 구하고, 비용을 몇 개월 만에 회수하는지 계산합니다. 입력값은 서버로 전송되지 않습니다.</p>
+<main class="wrap wide">
+  <nav class="calc-tabs" aria-label="계산기 목록">
+    <a href="/stress-dsr/">스트레스 DSR 한도</a>
+    <a href="/loan/">대출 이자·상환</a>
+    <a href="/acquisition-cost/">취득세·부대비용</a>
+    <a href="/prepayment/">중도상환수수료</a>
+    <a href="/refinance/" aria-current="page">대환대출 손익</a>
+  </nav>
 
-  <form class="calc" id="form" autocomplete="off" onsubmit="return false">
-    <h2>지금 대출</h2>
-    <div class="fields">
-      <div class="field full">
-        <label class="label" for="balance">남은 원금</label>
-        <div class="input"><input id="balance" name="balance" inputmode="numeric" data-money value="25,000"><span class="unit">만원</span></div>
-        <div class="korean" data-for="balance"></div>
-      </div>
-      <div class="field">
-        <label class="label" for="rate">지금 금리</label>
-        <div class="input"><input id="rate" name="rate" inputmode="decimal" data-decimal value="4.5"><span class="unit">%</span></div>
-      </div>
-      <div class="field">
-        <label class="label" for="remain">남은 기간</label>
-        <div class="input"><input id="remain" name="remain" inputmode="numeric" data-int value="27"><span class="unit">년</span></div>
-      </div>
-      <div class="field">
-        <label class="label" for="elapsed">대출 후 지난 기간</label>
-        <div class="input"><input id="elapsed" name="elapsed" inputmode="numeric" data-int value="24"><span class="unit">개월</span></div>
-      </div>
-      <div class="field">
-        <label class="label" for="fee">중도상환 수수료율</label>
-        <div class="input"><input id="fee" name="fee" inputmode="decimal" data-decimal value="0.6"><span class="unit">%</span></div>
-      </div>
+  <section class="hero">
+    <div class="badge-row">
+      <span class="asof">수수료 · 부대비용 · 손익분기 회수기간 반영</span>
     </div>
-    <fieldset>
-      <legend>상환 방식</legend>
-      <div class="seg">
-        <input type="radio" name="method" id="m-amort" value="amortization" checked><label for="m-amort">원리금 균등</label>
-        <input type="radio" name="method" id="m-princ" value="equalPrincipal"><label for="m-princ">원금 균등</label>
-      </div>
-    </fieldset>
+    <h1>대환대출 계산기</h1>
+    <p class="lead">지금 대출을 더 낮은 금리로 갈아타면 이득일까요? 줄어드는 이자에서 중도상환수수료와 부대비용을 빼 순절감액을 구하고, 비용을 몇 개월 만에 회수하는지 계산합니다. 입력값은 서버로 전송되지 않습니다.</p>
+  </section>
 
-    <h2>갈아탈 대출</h2>
-    <div class="fields">
-      <div class="field">
-        <label class="label" for="newRate">새 금리</label>
-        <div class="input"><input id="newRate" name="newRate" inputmode="decimal" data-decimal value="3.9"><span class="unit">%</span></div>
+  <div class="calc-grid">
+    <form class="calc-panel" id="form" autocomplete="off" onsubmit="return false">
+      <h2>지금 대출</h2>
+      <div class="fields">
+        <div class="field full">
+          <label class="label" for="balance">남은 원금</label>
+          <div class="input"><input id="balance" name="balance" inputmode="numeric" data-money value="25,000"><span class="unit">만원</span></div>
+          <div class="korean" data-for="balance"></div>
+          <div class="quick-chips" data-target="balance" data-steps="10000,5000,1000"></div>
+        </div>
+        <div class="field">
+          <label class="label" for="rate">지금 금리</label>
+          <div class="input"><input id="rate" name="rate" inputmode="decimal" data-decimal value="4.5"><span class="unit">%</span></div>
+        </div>
+        <div class="field">
+          <label class="label" for="remain">남은 기간</label>
+          <div class="input"><input id="remain" name="remain" inputmode="numeric" data-int value="27"><span class="unit">년</span></div>
+        </div>
+        <div class="field">
+          <label class="label" for="elapsed">대출 후 지난 기간</label>
+          <div class="input"><input id="elapsed" name="elapsed" inputmode="numeric" data-int value="24"><span class="unit">개월</span></div>
+        </div>
+        <div class="field">
+          <label class="label" for="fee">중도상환 수수료율</label>
+          <div class="input"><input id="fee" name="fee" inputmode="decimal" data-decimal value="0.6"><span class="unit">%</span></div>
+        </div>
       </div>
-      <div class="field">
-        <label class="label" for="newYears">새 대출 기간</label>
-        <div class="input"><input id="newYears" name="newYears" inputmode="numeric" data-int value="27"><span class="unit">년</span></div>
-      </div>
-      <div class="field full">
-        <label class="label" for="cost">부대비용 (인지세 분담·감정평가 등)</label>
-        <div class="input"><input id="cost" name="cost" inputmode="numeric" data-money value="50"><span class="unit">만원</span></div>
-        <div class="korean" data-for="cost"></div>
-      </div>
-    </div>
+      <fieldset>
+        <legend>상환 방식</legend>
+        <div class="seg">
+          <input type="radio" name="method" id="m-amort" value="amortization" checked><label for="m-amort">원리금 균등</label>
+          <input type="radio" name="method" id="m-princ" value="equalPrincipal"><label for="m-princ">원금 균등</label>
+        </div>
+      </fieldset>
 
-    <div class="result" aria-live="polite">
-      <div class="k">갈아타기 순절감 (이자 절감 − 수수료 − 부대비용)</div>
-      <div class="big" id="net">—</div>
-      <div class="verdict" id="verdict"></div>
-      <div class="rows" id="rows"></div>
+      <h2 class="sec-gap">갈아탈 대출</h2>
+      <div class="fields" style="margin-bottom:0">
+        <div class="field">
+          <label class="label" for="newRate">새 금리</label>
+          <div class="input"><input id="newRate" name="newRate" inputmode="decimal" data-decimal value="3.9"><span class="unit">%</span></div>
+        </div>
+        <div class="field">
+          <label class="label" for="newYears">새 대출 기간</label>
+          <div class="input"><input id="newYears" name="newYears" inputmode="numeric" data-int value="27"><span class="unit">년</span></div>
+        </div>
+        <div class="field full">
+          <label class="label" for="cost">부대비용 (인지세 분담·감정평가 등)</label>
+          <div class="input"><input id="cost" name="cost" inputmode="numeric" data-money value="50"><span class="unit">만원</span></div>
+          <div class="korean" data-for="cost"></div>
+        </div>
+      </div>
+    </form>
+
+    <div class="result-col" aria-live="polite">
+      <section class="calc-panel result-hero" id="result">
+        <div class="result-head">
+          <div class="k">갈아타기 순절감 (이자 절감 − 수수료 − 부대비용)</div>
+          <button type="button" class="share-btn" id="share-btn">조건 링크 복사</button>
+        </div>
+        <div class="big" id="net">—</div>
+        <div class="verdict" id="verdict"></div>
+        <div class="rows" id="rows"></div>
+      </section>
+
       <div class="result-cta">
         <div class="result-cta-text"><b>대출 조건 저장·금리 변동 시뮬레이션·기준금리 흐름</b>까지 앱에서 언제든 다시 비교하세요.</div>
         <a class="app-link" data-placement="result_inline" href="https://play.google.com/store/apps/details?id=com.wblee.loan_calculator">앱에서 계산</a>
       </div>
     </div>
-  </form>
+  </div>
 
   <h2>갈아타기 판단은 이렇게</h2>
   <ol>
@@ -147,15 +173,17 @@
   </details>
 
   <section class="cta">
-    <h2>대환 비교·금리 변동 시뮬레이션은 앱에서</h2>
-    <p>지금 대출과 갈아탈 대출을 저장해 두고 기준금리 추이와 함께 언제든 다시 비교하세요. 로그인 없이 내 기기에 자동 저장됩니다.</p>
+    <div>
+      <h2>대환 비교·금리 변동 시뮬레이션은 앱에서</h2>
+      <p>지금 대출과 갈아탈 대출을 저장해 두고 기준금리 추이와 함께 언제든 다시 비교하세요. 로그인 없이 내 기기에 자동 저장됩니다.</p>
+    </div>
     <a class="app-link" data-placement="bottom_cta" href="https://play.google.com/store/apps/details?id=com.wblee.loan_calculator">Google Play에서 받기</a>
   </section>
 
-  <h2>다른 계산기</h2>
-  <div class="tools">
-    <a class="tool" href="/prepayment/"><h2>중도상환수수료 계산기 →</h2><p>목돈으로 일부를 먼저 갚을 때 수수료와 줄어드는 이자를 비교합니다.</p></a>
-    <a class="tool" href="/stress-dsr/"><h2>스트레스 DSR 계산기 →</h2><p>연소득과 주택 가격으로 최대 대출 가능액을 계산합니다.</p></a>
+  <h2>함께 쓰면 좋은 계산기</h2>
+  <div class="tools grid-2">
+    <a class="tool" href="/prepayment/"><span class="tool-tag">목돈 상환</span><h3>중도상환수수료 계산기 →</h3><p>목돈으로 일부를 먼저 갚을 때 수수료와 줄어드는 이자를 비교합니다.</p></a>
+    <a class="tool" href="/stress-dsr/"><span class="tool-tag">한도 확인</span><h3>스트레스 DSR 계산기 →</h3><p>대환 심사 시 적용되는 소득·주택 가격별 최대 한도를 계산합니다.</p></a>
   </div>
 
   <footer class="site">
@@ -166,13 +194,19 @@
 
 <script type="module">
 import { calculateRefinance } from '../js/loan-core.js';
-import { attachInputFilters, showKoreanAmounts, manwon, monthsText, num, tagAppLinks, urlSync } from '../js/ui.js';
+import {
+  attachInputFilters, showKoreanAmounts, manwon, monthsText, num,
+  tagAppLinks, urlSync, setupShareButton, setupMobileResultBar,
+} from '../js/ui.js';
 
 const form = document.getElementById('form');
 const $ = (id) => document.getElementById(id);
 const sync = urlSync(form, ['balance', 'rate', 'remain', 'elapsed', 'fee', 'method', 'newRate', 'newYears', 'cost']);
 tagAppLinks('refinance');
 attachInputFilters(form);
+setupShareButton($('share-btn'), () => sync.toShareUrl());
+const mobileBar = setupMobileResultBar($('result'));
+
 const row = (k, v) => `<div class="row"><span>${k}</span><span>${v}</span></div>`;
 
 function render() {
@@ -185,6 +219,7 @@ function render() {
     $('net').textContent = '—';
     $('verdict').textContent = '남은 원금과 기간을 입력하세요.';
     $('rows').innerHTML = '';
+    mobileBar.update({ valid: false });
     return;
   }
   const r = calculateRefinance({
@@ -194,6 +229,7 @@ function render() {
   });
   $('net').textContent = manwon(r.netSaving);
   $('net').classList.toggle('loss', r.netSaving < 0);
+  $('verdict').className = `verdict ${r.netSaving < 0 ? 'over' : 'ok'}`;
   let verdict;
   if (r.netSaving < 0) {
     verdict = newMonths > remainingMonths && r.newMonthlyPayment < r.currentMonthlyPayment
@@ -213,6 +249,13 @@ function render() {
     row('부대비용', manwon(r.extraCosts)),
     row('비용 회수 시점', r.breakEvenMonth ? `${monthsText(r.breakEvenMonth)} 뒤` : '없음'),
   ].join('');
+
+  mobileBar.update({
+    label: r.breakEvenMonth ? `비용 회수 ${monthsText(r.breakEvenMonth)} 뒤` : '갈아타기 결과',
+    value: `${r.netSaving >= 0 ? '순절감' : '순손실'} ${manwon(Math.abs(r.netSaving))}`,
+    isLoss: r.netSaving < 0,
+    valid: true,
+  });
 }
 
 sync.load();

@@ -1,0 +1,24 @@
+{
+  "name": "내집플랜 — 대출·DSR·부대비용 계산기",
+  "short_name": "내집플랜",
+  "description": "스트레스 DSR 한도, 주담대 이자·월 상환액, 취득세·부대비용, 중도상환·대환 손익 계산기",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "lang": "ko",
+  "background_color": "#f6f8f6",
+  "theme_color": "#1b5e20",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

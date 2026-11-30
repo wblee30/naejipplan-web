@@ -3,19 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>스트레스 DSR 계산기 2026 — 주담대 한도 바로 계산 | 내집플랜</title>
-<meta name="description" content="2026년 10월 기준 스트레스 DSR 계산기. 연소득·주택가격·금리 유형(변동·혼합·주기·고정)을 넣으면 규제지역·수도권·지방 LTV, DSR 40%, 주담대 금액 상한까지 반영한 최대 대출 가능액을 바로 계산합니다.">
+<title>스트레스 DSR 계산기 2026 — 주담대 한도·월 상환액 바로 계산 | 내집플랜</title>
+<meta name="description" content="2026년 10월 기준 스트레스 DSR 계산기. 연소득·주택가격·금리 유형(변동·혼합·주기·고정)을 넣으면 규제지역·수도권·지방 LTV, DSR 40%, 주담대 금액 상한까지 반영한 최대 대출 가능액과 예상 월 상환액을 바로 계산합니다.">
 <link rel="canonical" href="https://naejipplan.com/stress-dsr/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="스트레스 DSR 계산기 2026 — 내 연봉으로 얼마까지 대출될까?">
-<meta property="og:description" content="스트레스 금리·LTV·주담대 금액 상한을 반영한 최대 대출 가능액을 1분 만에 계산">
+<meta property="og:description" content="스트레스 금리·LTV·주담대 금액 상한을 반영한 최대 대출 가능액과 월 상환액을 1분 만에 계산">
 <meta property="og:url" content="https://naejipplan.com/stress-dsr/">
 <meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://naejipplan.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1b5e20">
 <meta name="google-adsense-account" content="ca-pub-7787037944336770">
 <link rel="icon" href="/favicon.png" type="image/png">
+<link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="내집플랜">
+<script>(function(){try{var t=localStorage.getItem("njp-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(_){}})();</script>
+<link rel="stylesheet" href="/css/site.css">
 <!--
   AdSense: 사이트 승인 후 아래 주석을 풀어 광고 스크립트를 켠다 (계정 확인은 위 google-adsense-account 메타 태그로 함).
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7787037944336770" crossorigin="anonymous"></script>
@@ -60,225 +65,37 @@
   ]
 }
 </script>
-<style>
-:root {
-  --bg: #f6f8f6;
-  --surface: #ffffff;
-  --surface-2: #eef3ee;
-  --text: #17201a;
-  --muted: #5b6a5f;
-  --border: #d9e2da;
-  --brand: #1b5e20;
-  --brand-strong: #124216;
-  --brand-soft: #e3f0e4;
-  --on-brand: #ffffff;
-  --accent: #b45309;
-  --accent-soft: #fdf1e2;
-  --danger: #b42318;
-  --danger-soft: #fdecea;
-  --ok: #1b5e20;
-  --bar-track: #e6ece7;
-  --bar: #9fb8a2;
-  --shadow: 0 1px 2px rgba(16, 40, 20, .06), 0 4px 16px rgba(16, 40, 20, .05);
-  color-scheme: light;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0f1411;
-    --surface: #171e19;
-    --surface-2: #1e2720;
-    --text: #e6ede7;
-    --muted: #9db0a1;
-    --border: #2c382f;
-    --brand: #81c784;
-    --brand-strong: #a5d6a7;
-    --brand-soft: #1f3322;
-    --on-brand: #0d1f0f;
-    --accent: #f0b46a;
-    --accent-soft: #3a2a15;
-    --danger: #f28b82;
-    --danger-soft: #3b1d1a;
-    --ok: #81c784;
-    --bar-track: #232d26;
-    --bar: #4f6853;
-    --shadow: none;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #0f1411; --surface: #171e19; --surface-2: #1e2720; --text: #e6ede7; --muted: #9db0a1;
-  --border: #2c382f; --brand: #81c784; --brand-strong: #a5d6a7; --brand-soft: #1f3322; --on-brand: #0d1f0f;
-  --accent: #f0b46a; --accent-soft: #3a2a15; --danger: #f28b82; --danger-soft: #3b1d1a; --ok: #81c784;
-  --bar-track: #232d26; --bar: #4f6853; --shadow: none; color-scheme: dark;
-}
-
-* { box-sizing: border-box; }
-[hidden] { display: none !important; }
-html { -webkit-text-size-adjust: 100%; }
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
-  font-size: 16px;
-  line-height: 1.6;
-  word-break: keep-all;
-  overflow-wrap: anywhere;
-}
-a { color: var(--brand); }
-.wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
-
-header.site {
-  border-bottom: 1px solid var(--border);
-  background: var(--surface);
-}
-header.site .wrap { display: flex; align-items: center; justify-content: space-between; height: 56px; gap: 10px; }
-.logo { font-weight: 800; color: var(--brand); text-decoration: none; letter-spacing: -.02em; white-space: nowrap; }
-.logo small { color: var(--muted); font-weight: 500; margin-left: 6px; }
-header.site nav { display: flex; align-items: center; gap: 12px; font-size: 14px; }
-header.site nav a { text-decoration: none; color: var(--muted); font-weight: 600; white-space: nowrap; }
-header.site nav a:hover { color: var(--brand); }
-header.site nav a.nav-app { color: var(--brand); background: var(--brand-soft); padding: 5px 10px; border-radius: 999px; font-weight: 700; font-size: 13px; }
-header.site nav a.nav-app:hover { opacity: .88; }
-@media (max-width: 480px) {
-  header.site nav { gap: 8px; font-size: 13px; }
-  header.site nav a.nav-app { padding: 4px 8px; font-size: 12px; }
-}
-
-.hero { padding: 28px 0 12px; }
-.hero h1 { font-size: clamp(24px, 5vw, 32px); line-height: 1.3; margin: 0 0 8px; letter-spacing: -.02em; }
-.hero p { margin: 0; color: var(--muted); }
-.asof { display: inline-block; font-size: 13px; font-weight: 600; color: var(--brand); background: var(--brand-soft); padding: 2px 10px; border-radius: 999px; margin-bottom: 10px; }
-.stale { display: none; margin-top: 12px; padding: 10px 14px; border-radius: 10px; background: var(--accent-soft); color: var(--accent); font-size: 14px; }
-
-.grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; margin-top: 16px; }
-@media (max-width: 780px) { .grid { grid-template-columns: minmax(0, 1fr); } }
-
-.card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px; box-shadow: var(--shadow); }
-.card h2 { font-size: 17px; margin: 0 0 14px; }
-.result-col { position: sticky; top: 12px; display: grid; gap: 16px; }
-@media (max-width: 780px) { .result-col { position: static; } }
-
-fieldset { border: 0; margin: 0 0 16px; padding: 0; min-width: 0; }
-legend, .label { display: block; font-size: 14px; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
-.seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; background: var(--surface-2); border-radius: 10px; padding: 3px; gap: 3px; }
-.seg input { position: absolute; opacity: 0; pointer-events: none; }
-.seg label { display: flex; align-items: center; justify-content: center; text-align: center; font-size: 14px; padding: 8px 4px; border-radius: 8px; cursor: pointer; color: var(--muted); font-weight: 600; line-height: 1.3; }
-.seg input:checked + label { background: var(--surface); color: var(--brand); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
-.seg input:focus-visible + label { outline: 2px solid var(--brand); outline-offset: 1px; }
-.hint { font-size: 13px; color: var(--muted); margin-top: 6px; }
-
-.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
-.fields .full { grid-column: 1 / -1; }
-.field { min-width: 0; }
-.input { display: flex; align-items: center; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); padding: 0 12px; transition: border-color .15s; }
-.input:focus-within { border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-soft); }
-.input input, .input select { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--text); font: inherit; font-size: 17px; font-weight: 600; padding: 10px 0; text-align: right; font-variant-numeric: tabular-nums; }
-.input select { text-align: left; font-size: 16px; appearance: none; cursor: pointer; }
-.input .unit { color: var(--muted); font-size: 14px; margin-left: 6px; white-space: nowrap; }
-.input .chev { color: var(--muted); pointer-events: none; }
-.korean { font-size: 12px; color: var(--muted); text-align: right; min-height: 18px; margin-top: 2px; }
-
-details.other { border-top: 1px dashed var(--border); padding-top: 12px; }
-details.other summary { cursor: pointer; font-weight: 600; font-size: 15px; color: var(--brand); list-style: none; }
-details.other summary::-webkit-details-marker { display: none; }
-details.other summary::before { content: "+ "; }
-details.other[open] summary::before { content: "− "; }
-.subhead { font-size: 13px; font-weight: 700; margin: 14px 0 8px; }
-
-.result-hero .k { font-size: 14px; color: var(--muted); font-weight: 600; }
-.big { font-size: clamp(30px, 7vw, 40px); font-weight: 800; letter-spacing: -.03em; line-height: 1.2; color: var(--brand); font-variant-numeric: tabular-nums; margin: 4px 0 6px; }
-.badge { display: inline-block; font-size: 13px; font-weight: 700; padding: 2px 10px; border-radius: 999px; background: var(--brand-soft); color: var(--brand); }
-.verdict { margin-top: 12px; padding: 10px 12px; border-radius: 10px; font-size: 14px; font-weight: 600; }
-.verdict.ok { background: var(--brand-soft); color: var(--ok); }
-.verdict.over { background: var(--danger-soft); color: var(--danger); }
-.empty { color: var(--muted); font-size: 15px; }
-
-.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 16px; }
-.stat { background: var(--surface-2); border-radius: 10px; padding: 10px; }
-.stat .k { font-size: 12px; color: var(--muted); font-weight: 600; }
-.stat .v { font-size: 18px; font-weight: 800; font-variant-numeric: tabular-nums; }
-.stat .s { font-size: 12px; color: var(--muted); }
-.stat.warn .v { color: var(--danger); }
-
-.impact { margin-top: 16px; padding: 14px; border-radius: 12px; background: var(--accent-soft); color: var(--text); font-size: 15px; }
-.impact strong { color: var(--accent); }
-
-.bars { display: grid; gap: 10px; margin-top: 4px; }
-.bar-row .top { display: flex; justify-content: space-between; font-size: 14px; gap: 8px; }
-.bar-row .top span:last-child { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.bar-track { height: 10px; background: var(--bar-track); border-radius: 6px; overflow: hidden; margin-top: 4px; }
-.bar-fill { height: 100%; background: var(--bar); border-radius: 6px; transition: width .25s; }
-.bar-row.min .bar-fill { background: var(--brand); }
-.bar-row.min .top span:first-child::after { content: " · 최종 한도"; color: var(--brand); font-weight: 700; }
-
-table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
-th, td { text-align: right; padding: 8px 6px; border-bottom: 1px solid var(--border); }
-td.amt { white-space: nowrap; }
-td .sub { display: block; white-space: nowrap; font-size: 12px; color: var(--muted); font-weight: 500; }
-th:first-child, td:first-child { text-align: left; }
-th { font-size: 12px; color: var(--muted); font-weight: 600; }
-tr.current td { font-weight: 700; color: var(--brand); }
-.table-scroll { overflow-x: auto; }
-
-ul.notes { margin: 0; padding-left: 18px; font-size: 14px; color: var(--muted); }
-
-
-.cta { display: flex; gap: 16px; align-items: center; justify-content: space-between; flex-wrap: wrap; background: var(--brand); color: var(--on-brand); border-radius: 16px; padding: 20px; margin: 24px 0; }
-.cta h2 { margin: 0 0 4px; font-size: 18px; }
-.cta p { margin: 0; opacity: .9; font-size: 14px; }
-.cta a { background: var(--on-brand); color: var(--brand); text-decoration: none; font-weight: 800; padding: 12px 18px; border-radius: 12px; white-space: nowrap; }
-.cta a.cta-sub-link { background: transparent; color: var(--on-brand); padding: 6px 2px; font-weight: 600; font-size: 13px; text-decoration: underline; opacity: .9; }
-
-.result-cta { padding: 12px 14px; border-radius: 14px; background: var(--brand-soft); border: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-.result-cta-text { flex: 1 1 200px; font-size: 14px; line-height: 1.5; color: var(--text); }
-.result-cta a { display: inline-block; background: var(--brand); color: var(--on-brand); text-decoration: none; font-weight: 700; font-size: 13px; padding: 8px 13px; border-radius: 10px; white-space: nowrap; }
-.result-cta a:hover { opacity: .9; }
-
-.ios-sheet-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, .5); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 1000; }
-.ios-sheet-backdrop[hidden] { display: none; }
-.ios-sheet { width: 100%; max-width: 380px; background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 16px; padding: 20px; box-shadow: 0 12px 32px rgba(0, 0, 0, .25); }
-.ios-sheet h3 { margin: 0 0 8px; font-size: 18px; }
-.ios-sheet p { margin: 0 0 10px; font-size: 14px; color: var(--muted); }
-.ios-sheet ol { margin: 0 0 16px; padding-left: 20px; font-size: 14px; }
-.ios-sheet-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.ios-sheet-sub { font-size: 13px; color: var(--muted); text-decoration: underline; }
-.ios-sheet-close { border: 0; background: var(--brand); color: var(--on-brand); font: inherit; font-weight: 700; font-size: 14px; padding: 9px 16px; border-radius: 10px; cursor: pointer; }
-
-article.content { margin-top: 8px; }
-article.content h2 { font-size: 22px; margin: 36px 0 10px; letter-spacing: -.02em; }
-article.content h3 { font-size: 17px; margin: 22px 0 8px; }
-article.content p, article.content li { color: var(--text); }
-article.content .card { padding: 4px 16px; }
-details.faq { border-bottom: 1px solid var(--border); padding: 12px 0; }
-details.faq summary { cursor: pointer; font-weight: 700; }
-details.faq p { margin: 8px 0 0; color: var(--muted); }
-
-.more { margin: 8px 0 0; }
-.more h2 { font-size: 18px; margin: 0 0 6px; }
-.more ul { margin: 0; padding-left: 20px; }
-footer { margin: 40px 0 24px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 13px; color: var(--muted); }
-</style>
 <script src="/js/site-app.js" defer></script>
 </head>
-<body>
+<body class="calc-page">
 <header class="site">
-  <div class="wrap">
+  <div class="bar">
     <a class="logo" href="/">내집플랜</a>
     <nav><a href="/#tools">계산기</a><a href="/guide/">가이드</a><a href="/about/">소개</a><a class="nav-app app-link" data-placement="header" href="https://play.google.com/store/apps/details?id=com.wblee.loan_calculator">앱 설치</a></nav>
   </div>
 </header>
 
-<main class="wrap">
+<main class="wrap wide">
+  <nav class="calc-tabs" aria-label="계산기 목록">
+    <a href="/stress-dsr/" aria-current="page">스트레스 DSR 한도</a>
+    <a href="/loan/">대출 이자·상환</a>
+    <a href="/acquisition-cost/">취득세·부대비용</a>
+    <a href="/prepayment/">중도상환수수료</a>
+    <a href="/refinance/">대환대출 손익</a>
+  </nav>
+
   <section class="hero">
-    <span class="asof" id="asof">2026년 10월 규제 기준</span>
+    <div class="badge-row">
+      <span class="asof" id="asof">2026년 10월 규제 기준</span>
+      <span class="asof subtle">LTV · DSR 40% · 금액 상한 자동 반영</span>
+    </div>
     <h1>스트레스 DSR 계산기</h1>
-    <p>연소득과 주택 가격만 넣으면 스트레스 금리·LTV·주담대 금액 상한을 모두 반영한 <b>최대 대출 가능액</b>을 바로 계산합니다. 입력값은 서버로 전송되지 않습니다.</p>
+    <p class="lead">연소득과 주택 가격만 넣으면 스트레스 금리·LTV·주담대 금액 상한을 모두 반영한 <b>최대 대출 가능액과 예상 월 상환액</b>을 바로 계산합니다. 입력값은 서버로 전송되지 않습니다.</p>
     <div class="stale" id="stale" role="status">규제 정보 기준일로부터 90일이 지났습니다. 최신 규제가 바뀌었을 수 있으니 은행에 꼭 확인하세요.</div>
   </section>
 
-  <div class="grid">
-    <form class="card" id="form" autocomplete="off" onsubmit="return false">
+  <div class="calc-grid">
+    <form class="calc-panel" id="form" autocomplete="off" onsubmit="return false">
       <h2>조건 입력</h2>
 
       <fieldset>
@@ -289,6 +106,12 @@ footer { margin: 40px 0 24px; padding-top: 16px; border-top: 1px solid var(--bor
           <input type="radio" name="region" id="r-nonCapital" value="nonCapital"><label for="r-nonCapital">지방</label>
         </div>
         <div class="hint" id="region-hint"></div>
+        <details class="inline-help">
+          <summary>규제지역(서울 전역·경기 15곳) 어디인가요?</summary>
+          <div class="help-box">
+            <b>서울 25개 구 전역</b> 및 <b>경기 15곳</b> — 과천·광명·구리·의왕·하남시, 성남시(분당·수정·중원구), 수원시(영통·장안·팔달구), 용인시(수지·기흥구), 안양시 동안구, 화성시 동탄구 (투기과열지구·조정대상지역 기준)
+          </div>
+        </details>
       </fieldset>
 
       <fieldset>
@@ -301,20 +124,23 @@ footer { margin: 40px 0 24px; padding-top: 16px; border-top: 1px solid var(--bor
       </fieldset>
 
       <div class="fields">
-        <div class="field">
+        <div class="field full">
           <label class="label" for="income">연소득 (부부합산)</label>
           <div class="input"><input id="income" name="income" inputmode="numeric" data-money value="7,000"><span class="unit">만원</span></div>
           <div class="korean" data-for="income"></div>
+          <div class="quick-chips" data-target="income" data-steps="3000,1000,500"></div>
         </div>
-        <div class="field">
+        <div class="field full">
           <label class="label" for="price">주택 가격</label>
           <div class="input"><input id="price" name="price" inputmode="numeric" data-money value="70,000"><span class="unit">만원</span></div>
           <div class="korean" data-for="price"></div>
+          <div class="quick-chips" data-target="price" data-steps="10000,5000,1000"></div>
         </div>
         <div class="field full">
-          <label class="label" for="loan">희망 대출액</label>
+          <label class="label" for="loan">희망 대출액 (선택)</label>
           <div class="input"><input id="loan" name="loan" inputmode="numeric" data-money value="40,000"><span class="unit">만원</span></div>
           <div class="korean" data-for="loan"></div>
+          <div class="quick-chips" data-target="loan" data-steps="10000,5000,1000"></div>
         </div>
         <div class="field">
           <label class="label" for="rate">연 이자율</label>
@@ -351,18 +177,19 @@ footer { margin: 40px 0 24px; padding-top: 16px; border-top: 1px solid var(--bor
             <div class="input"><input id="fixedYears" name="fixedYears" inputmode="numeric" data-int value="5"><span class="unit">년</span></div>
           </div>
         </div>
+        <div class="hint" id="type-desc"></div>
         <div class="hint" id="ratio-hint"></div>
       </fieldset>
 
       <details class="other" id="other">
         <summary>보유 중인 다른 대출 (신용대출·할부 등)</summary>
-        <div class="subhead">신용대출</div>
+        <div class="subhead">신용대출·마이너스통장</div>
         <div class="fields">
-          <div class="field full">
-            <label class="label" for="cBal">잔액</label>
+          <div class="field">
+            <label class="label" for="cBal">잔액(한도)</label>
             <div class="input"><input id="cBal" name="cBal" inputmode="numeric" data-money value=""><span class="unit">만원</span></div>
           </div>
-          <div class="field full">
+          <div class="field">
             <label class="label" for="cRate">금리</label>
             <div class="input"><input id="cRate" name="cRate" inputmode="decimal" data-decimal value="5.5"><span class="unit">%</span></div>
           </div>
@@ -387,20 +214,27 @@ footer { margin: 40px 0 24px; padding-top: 16px; border-top: 1px solid var(--bor
     </form>
 
     <div class="result-col" aria-live="polite">
-      <section class="card result-hero" id="result">
-        <div class="k">최대 대출 가능액</div>
+      <section class="calc-panel result-hero" id="result">
+        <div class="result-head">
+          <div class="k">최대 대출 가능액</div>
+          <button type="button" class="share-btn" id="share-btn">조건 링크 복사</button>
+        </div>
         <div class="big" id="maxLoan">—</div>
         <span class="badge" id="factor"></span>
         <div class="verdict" id="verdict" hidden></div>
+
+        <div class="rows" id="pay-rows"></div>
+        <div class="sub-action" id="loan-link"></div>
+
         <div class="stats">
           <div class="stat" id="stat-dsr"><div class="k">스트레스 DSR</div><div class="v" id="dsr">—</div><div class="s" id="dsr-limit"></div></div>
-          <div class="stat"><div class="k">실제 금리 DSR</div><div class="v" id="dsrNom">—</div><div class="s">참고</div></div>
+          <div class="stat"><div class="k">실제 금리 DSR</div><div class="v" id="dsrNom">—</div><div class="s">희망액 기준</div></div>
           <div class="stat" id="stat-ltv"><div class="k">LTV</div><div class="v" id="ltv">—</div><div class="s" id="ltv-limit"></div></div>
         </div>
         <div class="impact" id="impact"></div>
       </section>
 
-      <section class="card">
+      <section class="calc-panel">
         <h2>한도를 정하는 세 기준</h2>
         <div class="bars" id="bars"></div>
       </section>
@@ -414,18 +248,18 @@ footer { margin: 40px 0 24px; padding-top: 16px; border-top: 1px solid var(--bor
 
   <!-- AdSense 슬롯 1: 결과 바로 아래. 승인 후 여기에 <ins class="adsbygoogle"> 광고 단위를 넣는다 (빈 자리 상자는 두지 않는다) -->
 
-  <div class="grid">
-    <section class="card">
+  <div class="calc-grid">
+    <section class="calc-panel">
       <h2>금리 유형별 최대 한도</h2>
       <div class="table-scroll">
         <table>
-          <thead><tr><th>금리 유형</th><th>DSR 기준 한도</th><th>최종 한도</th></tr></thead>
+          <thead><tr><th>금리 유형</th><th class="num">DSR 기준 한도</th><th class="num">최종 한도</th></tr></thead>
           <tbody id="byType"></tbody>
         </table>
       </div>
       <div class="hint" id="byType-hint"></div>
     </section>
-    <section class="card">
+    <section class="calc-panel">
       <h2>적용된 규제</h2>
       <ul class="notes" id="notes"></ul>
     </section>
@@ -439,17 +273,15 @@ footer { margin: 40px 0 24px; padding-top: 16px; border-top: 1px solid var(--bor
     <a class="app-link" data-placement="bottom_cta" href="https://play.google.com/store/apps/details?id=com.wblee.loan_calculator">Google Play에서 받기</a>
   </section>
 
-  <section class="more">
-    <h2>함께 쓰면 좋은 계산기</h2>
-    <ul>
-      <li><a href="/acquisition-cost/">취득세·부대비용 계산기</a> — 매매가로 세금·수수료와 필요한 대출액 계산</li>
-      <li><a href="/prepayment/">중도상환수수료 계산기</a> — 먼저 갚을 때 수수료 vs 이자 절감</li>
-      <li><a href="/refinance/">대환대출 계산기</a> — 갈아타기 순절감과 회수 기간</li>
-      <li><a href="/guide/dsr-limit-by-income/">연봉별 주담대 한도표</a> · <a href="/guide/rate-type-limit/">금리 유형별 한도 차이</a> · <a href="/guide/credit-loan-dsr/">신용대출의 영향</a> · <a href="/guide/what-limits-your-loan/">한도를 막는 기준</a> · <a href="/guide/rate-rise-monthly-payment/">금리 1%p 오르면</a> · <a href="/guide/loan-term-30-vs-40/">30년 vs 40년</a> · <a href="/guide/mortgage-glossary/">주담대 용어 사전</a></li>
-    </ul>
-  </section>
+  <h2>함께 쓰면 좋은 계산기</h2>
+  <div class="tools grid-2">
+    <a class="tool" href="/loan/"><span class="tool-tag">월 상환액</span><h3>대출 이자·월 상환액 계산기 →</h3><p>거치 기간·금리 변동 시뮬레이션과 연차별 상환표를 확인합니다.</p></a>
+    <a class="tool" href="/acquisition-cost/"><span class="tool-tag">세금·복비</span><h3>취득세·부대비용 계산기 →</h3><p>매매가로 세금·수수료와 실제 필요한 대출액을 계산합니다.</p></a>
+    <a class="tool" href="/prepayment/"><span class="tool-tag">목돈 상환</span><h3>중도상환수수료 계산기 →</h3><p>먼저 갚을 때 수수료와 앞으로 줄어드는 이자를 비교합니다.</p></a>
+    <a class="tool" href="/refinance/"><span class="tool-tag">갈아타기</span><h3>대환대출 계산기 →</h3><p>더 낮은 금리로 갈아탈 때 순절감과 비용 회수 기간을 계산합니다.</p></a>
+  </div>
 
-  <article class="content">
+  <section class="content">
     <h2>스트레스 DSR이란?</h2>
     <p>DSR(총부채원리금상환비율)은 1년 동안 갚아야 할 모든 대출의 원리금이 연소득에서 차지하는 비율입니다. 은행권 주택담보대출은 DSR 40% 이내에서만 받을 수 있습니다.</p>
     <p><b>스트레스 DSR</b>은 이 DSR을 계산할 때 실제 금리에 <b>스트레스 금리</b>를 더해 원리금을 크게 잡는 제도입니다. 실제로 내는 이자는 바뀌지 않지만, 한도 계산상 원리금이 커지니 같은 소득으로 빌릴 수 있는 금액이 줄어듭니다. 변동금리 대출을 받은 뒤 금리가 올라도 감당할 수 있는지를 미리 따져 보자는 취지입니다.</p>
@@ -488,6 +320,8 @@ footer { margin: 40px 0 24px; padding-top: 16px; border-top: 1px solid var(--bor
       <li><b>금액 상한</b>: 수도권·규제지역 주택구입 주담대는 시가 15억 이하 6억, 25억 이하 4억, 25억 초과 2억.</li>
     </ul>
 
+    <p>조건별 상세 비교표는 <a href="/guide/dsr-limit-by-income/">연봉별 주담대 한도표</a> · <a href="/guide/dual-income-dsr/">맞벌이 소득 합산 한도</a> · <a href="/guide/rate-type-limit/">금리 유형별 한도 차이</a> · <a href="/guide/credit-loan-dsr/">신용대출의 영향</a> · <a href="/guide/car-card-student-loan-dsr/">자동차 할부·학자금 영향</a> · <a href="/guide/first-time-buyer-benefits/">생애최초 혜택</a> · <a href="/guide/what-limits-your-loan/">한도를 막는 기준</a> · <a href="/guide/mortgage-glossary/">주담대 용어 사전</a> 가이드에서 바로 확인할 수 있습니다.</p>
+
     <!-- AdSense 슬롯 2: 본문 중간. 승인 후 여기에 광고 단위를 넣는다 -->
 
     <h2>자주 묻는 질문</h2>
@@ -508,56 +342,52 @@ footer { margin: 40px 0 24px; padding-top: 16px; border-top: 1px solid var(--bor
       <p>DSR 계산에서 신용대출과 마이너스통장은 실제 만기와 관계없이 원금을 5년으로 나눈 금액과 1년치 이자를 상환액으로 봅니다. 신용대출 5천만원이면 연 1천만원 넘게 DSR에 잡혀 주담대 한도가 크게 줄 수 있습니다. "보유 중인 다른 대출"에 넣어 확인해 보세요.</p>
     </details>
 
-    <footer>
+    <footer class="site">
       <p>이 계산기는 은행권 주택담보대출 일반 기준을 단순화한 참고용입니다. 실제 한도는 은행 심사, 소득 증빙, 주택 수, 정책 변경에 따라 달라지니 대출 실행 전 반드시 금융기관에 확인하세요. 규제 기준: <span id="asof-foot"></span>.</p>
       <p>© 내집플랜 · <a href="/about/">소개</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/terms/">이용약관</a> · 문의 wblee30@gmail.com</p>
     </footer>
-  </article>
+  </section>
 </main>
 
 <script type="module">
 import { evaluate, regulationsAsOf, regulationsVerifiedAt, Region, RateType, stressReflectRatio } from '../js/dsr-core.js';
+import { calculateLoan } from '../js/loan-core.js';
+import {
+  attachInputFilters, showKoreanAmounts, wonKorean, manwon, num,
+  urlSync, setupShareButton, setupMobileResultBar,
+} from '../js/ui.js';
 
 const $ = (id) => document.getElementById(id);
 const form = $('form');
-const comma = new Intl.NumberFormat('ko-KR');
+const pct = (v, d = 1) => (Number.isFinite(v) ? `${(Math.round(v * 10 ** d) / 10 ** d).toFixed(d)}%` : '—');
+const radio = (name) => form.querySelector(`input[name="${name}"]:checked`).value;
 
-// Play 설치 링크 UTM·iOS 분기는 공용 /js/site-app.js가 처리한다.
+const keys = [
+  'region', 'buyer', 'income', 'price', 'loan', 'rate', 'years',
+  'method', 'rateType', 'fixedYears', 'cBal', 'cRate', 'iBal', 'iRate', 'iYears',
+];
+const sync = urlSync(form, keys, {
+  onLoad(p) {
+    if (num(p.get('cBal')) > 0 || num(p.get('iBal')) > 0) {
+      $('other').open = true;
+    }
+  },
+});
+
+attachInputFilters(form);
+setupShareButton($('share-btn'), () => sync.toShareUrl());
+const mobileBar = setupMobileResultBar($('result'));
 
 $('asof-foot').textContent = regulationsAsOf;
 const staleDays = (Date.now() - new Date(regulationsVerifiedAt).getTime()) / 86400000;
 if (staleDays > 90) $('stale').style.display = 'block';
 
-function wonKorean(amount) {
-  const v = Math.round(amount);
-  if (v === 0) return '0원';
-  const sign = v < 0 ? '-' : '';
-  const abs = Math.abs(v);
-  const eok = Math.floor(abs / 1e8);
-  const man = Math.floor((abs % 1e8) / 1e4);
-  const parts = [];
-  if (eok > 0) parts.push(`${comma.format(eok)}억`);
-  if (man > 0) parts.push(`${comma.format(man)}만`);
-  if (!parts.length) parts.push(comma.format(abs));
-  return `${sign}${parts.join(' ')}원`;
-}
-const manwon = (won) => wonKorean(Math.round(won / 1e4) * 1e4);
-const pct = (v, d = 1) => (Number.isFinite(v) ? `${(Math.round(v * 10 ** d) / 10 ** d).toFixed(d)}%` : '—');
-const num = (s) => { const n = parseFloat(String(s).replace(/,/g, '')); return Number.isFinite(n) ? n : 0; };
-const radio = (name) => form.querySelector(`input[name="${name}"]:checked`).value;
-
-// 입력 필터: 금액은 콤마, 소수는 소수점 1개
-form.querySelectorAll('[data-money]').forEach((el) => el.addEventListener('input', () => {
-  const digits = el.value.replace(/[^0-9]/g, '').slice(0, 8);
-  el.value = digits ? comma.format(Number(digits)) : '';
-}));
-form.querySelectorAll('[data-int]').forEach((el) => el.addEventListener('input', () => {
-  el.value = el.value.replace(/[^0-9]/g, '').slice(0, 2);
-}));
-form.querySelectorAll('[data-decimal]').forEach((el) => el.addEventListener('input', () => {
-  const m = el.value.replace(/[^0-9.]/g, '').match(/^\d{0,2}(\.\d{0,2})?/);
-  el.value = m ? m[0] : '';
-}));
+const RATE_TYPE_DESC = {
+  variable: '변동형: 6개월 등 단기 기준금리(COFIX)에 따라 금리가 바뀝니다.',
+  mixed: '혼합형: 처음 고정기간(예: 5년) 금리를 고정한 뒤 변동금리로 바뀝니다.',
+  periodic: '주기형: 일정 주기(예: 5년)마다 그 시점의 시장금리로 다시 고정합니다. 혼합형보다 스트레스 금리가 절반으로 낮습니다.',
+  fixed: '고정형: 만기까지 금리가 바뀌지 않아 스트레스 금리가 0%p입니다.',
+};
 
 function readInputs() {
   const otherLoans = [];
@@ -581,34 +411,37 @@ function readInputs() {
 }
 
 function render() {
+  showKoreanAmounts(form);
+  sync.save();
+
   const input = readInputs();
-  ['income', 'price', 'loan'].forEach((id) => {
-    const v = num($(id).value) * 1e4;
-    form.querySelector(`.korean[data-for="${id}"]`).textContent = v > 0 ? wonKorean(v) : '';
-  });
   $('region-hint').textContent = Region[input.region].description;
   const needsFixed = RateType[input.rateType].needsFixedYears;
   $('fixed-wrap').hidden = !needsFixed;
   $('fixed-label').textContent = input.rateType === 'periodic' ? '금리 변동 주기' : '고정 기간';
+  $('type-desc').textContent = RATE_TYPE_DESC[input.rateType] || '';
 
   if (input.annualIncome <= 0 || input.years <= 0) {
     $('maxLoan').textContent = '—';
     $('factor').textContent = '';
     $('verdict').hidden = true;
+    $('pay-rows').innerHTML = '';
+    $('loan-link').innerHTML = '';
     $('impact').innerHTML = '<span class="empty">연소득과 대출 기간을 입력하세요.</span>';
     ['dsr', 'dsrNom', 'ltv'].forEach((id) => { $(id).textContent = '—'; });
     $('bars').innerHTML = '';
     $('byType').innerHTML = '';
     $('notes').innerHTML = '';
-    syncUrl();
+    mobileBar.update({ valid: false });
     return;
   }
 
   const e = evaluate(input);
   const { result: r, noStress: n, regulation: reg } = e;
+  const loanYears = Math.floor(e.months / 12);
 
   $('years-hint').textContent = e.months < e.enteredMonths ? `만기 최장 ${reg.maxYears}년이라 ${reg.maxYears}년으로 계산` : '';
-  const ratio = stressReflectRatio(input.rateType, { fixedYears: input.fixedYears, loanYears: Math.floor(e.months / 12), stage2: reg.stage2Ratios });
+  const ratio = stressReflectRatio(input.rateType, { fixedYears: input.fixedYears, loanYears, stage2: reg.stage2Ratios });
   $('ratio-hint').textContent = `스트레스 금리 ${reg.baseStressRate}%p × 반영비율 ${Math.round(ratio * 100)}% = ${e.stress.toFixed(2).replace(/0$/, '')}%p 가산 → DSR 계산 금리 ${(input.annualRate + e.stress).toFixed(2).replace(/0$/, '')}%`;
 
   $('maxLoan').textContent = manwon(r.maxLoan);
@@ -624,6 +457,35 @@ function render() {
       : `희망 대출액이 한도보다 ${manwon(input.loanAmount - r.maxLoan)} 많습니다.`;
   } else {
     verdict.hidden = true;
+  }
+
+  // 실제 금리 기준 예상 월 상환액 & 총이자 표시
+  const maxPrincipalRounded = Math.round(r.maxLoan / 1e4) * 1e4;
+  const payRows = [];
+  let maxMonthlyPay = 0;
+  if (maxPrincipalRounded > 0) {
+    const maxSched = calculateLoan({ principal: maxPrincipalRounded, annualRate: input.annualRate, months: e.months, method: input.method });
+    maxMonthlyPay = maxSched.firstPayment;
+    payRows.push(`<div class="row total"><span>최대 한도 대출 시 첫 달 상환액 (${input.annualRate}%)</span><span>${wonKorean(maxSched.firstPayment)}</span></div>`);
+    payRows.push(`<div class="row"><span>최대 한도 ${loanYears}년 총이자</span><span>${manwon(maxSched.totalInterest)}</span></div>`);
+  }
+  if (input.loanAmount > 0 && Math.abs(input.loanAmount - maxPrincipalRounded) >= 1e4) {
+    const reqSched = calculateLoan({ principal: input.loanAmount, annualRate: input.annualRate, months: e.months, method: input.method });
+    payRows.push(`<div class="row"><span>희망 대출액(${manwon(input.loanAmount)}) 첫 달 상환액</span><span>${wonKorean(reqSched.firstPayment)}</span></div>`);
+  }
+  $('pay-rows').innerHTML = payRows.join('');
+
+  const targetPrincipal = maxPrincipalRounded > 0 ? Math.round(maxPrincipalRounded / 1e4) : Math.round(input.loanAmount / 1e4);
+  if (targetPrincipal > 0) {
+    const q = new URLSearchParams({
+      principal: String(targetPrincipal),
+      rate: String(input.annualRate),
+      years: String(loanYears),
+      method: input.method,
+    });
+    $('loan-link').innerHTML = `<a href="/loan/?${q}">연차별 상환 스케줄·금리 변동 시뮬레이션 보기 →</a>`;
+  } else {
+    $('loan-link').innerHTML = '';
   }
 
   $('dsr').textContent = pct(r.dsrPercent);
@@ -664,45 +526,20 @@ function render() {
       <td class="amt">${manwon(t.maxLoanByDsr)}</td>
       <td class="amt">${manwon(t.maxLoan)}</td>
     </tr>`).join('');
-  $('byType-hint').textContent = `혼합형·주기형은 고정기간 ${input.fixedYears || 0}년, 만기 ${Math.floor(e.months / 12)}년 기준입니다.`;
+  $('byType-hint').textContent = `혼합형·주기형은 고정기간 ${input.fixedYears || 0}년, 만기 ${loanYears}년 기준입니다.`;
 
   $('notes').innerHTML = [...reg.notes,
     ...(input.otherLoans.length ? [`기타 대출 연간 원리금 ${manwon(r.otherAnnualPayment)} 포함`] : []),
   ].map((t) => `<li>${t}</li>`).join('');
 
-  syncUrl();
-}
-
-// URL 쿼리에 입력값을 담아 블로그 글에서 예시 조건으로 바로 링크할 수 있게 한다.
-// 예: ?region=regulated&income=9000&price=120000&rateType=mixed&fixedYears=5
-const keys = ['region', 'buyer', 'income', 'price', 'loan', 'rate', 'years', 'method', 'rateType', 'fixedYears'];
-function syncUrl() {
-  const p = new URLSearchParams();
-  keys.forEach((k) => {
-    const el = form.elements[k];
-    const v = el.value.replace(/,/g, '');
-    if (v) p.set(k, v);
-  });
-  history.replaceState(null, '', `${location.pathname}?${p}`);
-}
-function loadUrl() {
-  const p = new URLSearchParams(location.search);
-  keys.forEach((k) => {
-    if (!p.has(k)) return;
-    const v = p.get(k);
-    const el = form.elements[k];
-    if (el instanceof RadioNodeList) {
-      const opt = form.querySelector(`input[name="${k}"][value="${CSS.escape(v)}"]`);
-      if (opt) opt.checked = true;
-    } else if (el.tagName === 'SELECT') {
-      if ([...el.options].some((o) => o.value === v)) el.value = v;
-    } else {
-      el.value = el.hasAttribute('data-money') ? comma.format(num(v)) : String(num(v));
-    }
+  mobileBar.update({
+    label: `최대 대출 가능액 (${r.limitingFactor} 기준)`,
+    value: maxMonthlyPay > 0 ? `${manwon(r.maxLoan)} · 월 ${manwon(maxMonthlyPay)}` : manwon(r.maxLoan),
+    valid: true,
   });
 }
 
-loadUrl();
+sync.load();
 form.addEventListener('input', render);
 form.addEventListener('change', render);
 render();

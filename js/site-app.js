@@ -1,12 +1,24 @@
-// 전 페이지 공용 앱 유입 도우미:
+// 전 페이지 공용 앱 유입 및 네비게이션 도우미:
 // 1) Play 링크에 중복 없이 utm_source/medium/campaign/content 부착
 // 2) iOS(Safari) 방문자에게는 설치 불가한 Play 버튼 대신 '홈 화면에 추가' 안내 표시
-// 3) 선택적 GA4 측정 훅 (GA_MEASUREMENT_ID가 비어 있으면 외부 요청·쿠키 없음)
+// 3) 다크/라이트 테마 수동 전환 및 현재 네비게이션 위치(aria-current) 표시
+// 4) 선택적 GA4 측정 훅 (GA_MEASUREMENT_ID가 비어 있으면 외부 요청·쿠키 없음)
 
 (function () {
   const PLAY_BASE = 'https://play.google.com/store/apps/details?id=com.wblee.loan_calculator';
   // GA4 측정 ID (naejipplan.com 웹 스트림)
   const GA_MEASUREMENT_ID = 'G-KF8H92HJPP';
+  const THEME_KEY = 'njp-theme';
+
+  // 저장된 테마가 있으면 첫 페인트 직후 즉시 적용
+  if (typeof document !== 'undefined') {
+    try {
+      const saved = localStorage.getItem(THEME_KEY);
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch (_) {}
+  }
 
   function detectOs(ua, platform, maxTouchPoints) {
     const s = ua || '';
@@ -27,6 +39,7 @@
     if (clean === '/guide') return { medium: 'guide', campaign: 'guide_index' };
     const map = {
       '/stress-dsr': { medium: 'calculator', campaign: 'stress_dsr' },
+      '/loan': { medium: 'calculator', campaign: 'loan' },
       '/acquisition-cost': { medium: 'calculator', campaign: 'acquisition_cost' },
       '/prepayment': { medium: 'calculator', campaign: 'prepayment' },
       '/refinance': { medium: 'calculator', campaign: 'refinance' },
@@ -109,10 +122,59 @@
     dlg.hidden = false;
   }
 
+  function currentEffectiveTheme() {
+    const explicit = document.documentElement.getAttribute('data-theme');
+    if (explicit === 'dark' || explicit === 'light') return explicit;
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+
+  function setupNavAndTheme(meta, track) {
+    const nav = document.querySelector('header.site nav');
+    if (!nav) return;
+
+    // 현재 섹션 활성 표시
+    nav.querySelectorAll('a:not(.nav-app)').forEach((a) => {
+      const href = a.getAttribute('href') || '';
+      const isCalcLink = href === '/#tools' || href === '/stress-dsr/';
+      if (
+        (meta.medium === 'calculator' && isCalcLink) ||
+        (meta.medium === 'guide' && href.startsWith('/guide')) ||
+        (meta.campaign === 'about' && href.startsWith('/about'))
+      ) {
+        a.setAttribute('aria-current', 'page');
+      }
+    });
+
+    // 다크/라이트 테마 수동 전환 버튼
+    if (!nav.querySelector('.theme-toggle')) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'theme-toggle';
+      const syncIcon = () => {
+        const dark = currentEffectiveTheme() === 'dark';
+        btn.textContent = dark ? '☀' : '☾';
+        btn.setAttribute('aria-label', dark ? '라이트 모드로 전환' : '다크 모드로 전환');
+        btn.title = dark ? '라이트 모드' : '다크 모드';
+      };
+      syncIcon();
+      btn.addEventListener('click', () => {
+        const next = currentEffectiveTheme() === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem(THEME_KEY, next); } catch (_) {}
+        syncIcon();
+        track('theme_toggle', { theme: next });
+      });
+      nav.appendChild(btn);
+    }
+  }
+
   function init() {
     const meta = inferPageMeta(location.pathname);
     const os = detectOs(navigator.userAgent, navigator.platform, navigator.maxTouchPoints);
     const track = setupGa();
+    window.__njpTrack = track;
+
+    setupNavAndTheme(meta, track);
 
     // 1) 모든 Play Store 링크에 UTM + placement 정규화
     const links = document.querySelectorAll('a[href*="play.google.com/store/apps/details?id=com.wblee.loan_calculator"]');

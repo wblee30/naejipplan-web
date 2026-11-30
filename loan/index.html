@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>주택담보대출 이자·월 상환액 계산기 — 원리금균등·원금균등 비교 | 내집플랜</title>
+<meta name="description" content="대출 금액·연 이자율·기간을 넣으면 원리금균등·원금균등·만기일시 상환 방식별 월 상환액과 총이자, 거치 기간, 금리 변동 시점 이후 납입액, 연차별 잔액까지 바로 계산합니다.">
+<link rel="canonical" href="https://naejipplan.com/loan/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="주택담보대출 이자·월 상환액 계산기 — 한 달에 얼마 낼까?">
+<meta property="og:description" content="원리금균등·원금균등 월 납입액, 총이자, 금리 변동 후 상환액과 연차별 잔액 계산">
+<meta property="og:url" content="https://naejipplan.com/loan/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://naejipplan.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1b5e20">
+<meta name="google-adsense-account" content="ca-pub-7787037944336770">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="내집플랜">
+<script>(function(){try{var t=localStorage.getItem("njp-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(_){}})();</script>
+<link rel="stylesheet" href="/css/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "주택담보대출 이자·월 상환액 계산기 — 내집플랜",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "ko",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "원리금균등과 원금균등 중 무엇이 유리한가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "총이자는 원금균등이 더 적지만 초반 월 상환액이 가장 큽니다. 원리금균등은 매달 내는 금액이 같아 가계 예산을 짜기 쉽고 첫해 원리금이 적어 DSR 대출 한도에서 유리합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "거치 기간을 두면 총이자가 얼마나 늘어나나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "거치 기간 동안은 원금을 갚지 않고 이자만 내므로 원금이 그대로 유지됩니다. 그만큼 이자를 내는 원금이 줄지 않고 이후 남은 기간에 원금을 몰아 갚아야 해 거치 후 월 납입액과 총이자가 모두 커집니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "5년 혼합형 대출은 6년차부터 월 상환액이 어떻게 바뀌나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "5년(60개월)이 끝난 시점의 남은 원금과 남은 만기(예: 25년)를 기준으로 바뀐 금리를 적용해 월 상환액을 다시 산정합니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script src="/js/site-app.js" defer></script>
+</head>
+<body class="calc-page">
+<header class="site">
+  <div class="bar">
+    <a class="logo" href="/">내집플랜</a>
+    <nav><a href="/#tools">계산기</a><a href="/guide/">가이드</a><a href="/about/">소개</a><a class="nav-app app-link" data-placement="header" href="https://play.google.com/store/apps/details?id=com.wblee.loan_calculator">앱 설치</a></nav>
+  </div>
+</header>
+
+<main class="wrap wide">
+  <nav class="calc-tabs" aria-label="계산기 목록">
+    <a href="/stress-dsr/">스트레스 DSR 한도</a>
+    <a href="/loan/" aria-current="page">대출 이자·상환</a>
+    <a href="/acquisition-cost/">취득세·부대비용</a>
+    <a href="/prepayment/">중도상환수수료</a>
+    <a href="/refinance/">대환대출 손익</a>
+  </nav>
+
+  <section class="hero">
+    <div class="badge-row">
+      <span class="asof">원리금균등 · 원금균등 · 만기일시</span>
+      <span class="asof subtle">금리 변동 시뮬레이션 지원</span>
+    </div>
+    <h1>대출 이자·월 상환액 계산기</h1>
+    <p class="lead">대출 금액과 금리·기간을 넣으면 매달 내는 원리금과 총이자, 연차별 남은 원금을 바로 계산합니다. 입력값은 서버로 전송되지 않습니다.</p>
+  </section>
+
+  <div class="calc-grid">
+    <form class="calc-panel" id="form" autocomplete="off" onsubmit="return false">
+      <h2>대출 조건</h2>
+      <div class="fields">
+        <div class="field full">
+          <label class="label" for="principal">대출 금액</label>
+          <div class="input"><input id="principal" name="principal" inputmode="numeric" data-money value="30,000"><span class="unit">만원</span></div>
+          <div class="korean" data-for="principal"></div>
+          <div class="quick-chips" data-target="principal" data-steps="10000,5000,1000"></div>
+        </div>
+        <div class="field">
+          <label class="label" for="rate">연 이자율</label>
+          <div class="input"><input id="rate" name="rate" inputmode="decimal" data-decimal value="4.0"><span class="unit">%</span></div>
+        </div>
+        <div class="field">
+          <label class="label" for="years">대출 기간</label>
+          <div class="input"><input id="years" name="years" inputmode="numeric" data-int value="30"><span class="unit">년</span></div>
+        </div>
+      </div>
+
+      <fieldset>
+        <legend>상환 방식</legend>
+        <div class="seg">
+          <input type="radio" name="method" id="m-amort" value="amortization" checked><label for="m-amort">원리금 균등</label>
+          <input type="radio" name="method" id="m-princ" value="equalPrincipal"><label for="m-princ">원금 균등</label>
+          <input type="radio" name="method" id="m-bullet" value="bullet"><label for="m-bullet">만기 일시</label>
+        </div>
+        <div class="hint" id="method-hint"></div>
+      </fieldset>
+
+      <fieldset id="grace-wrap">
+        <legend>거치 기간 (이자만 내는 기간)</legend>
+        <div class="seg">
+          <input type="radio" name="grace" id="g-0" value="0" checked><label for="g-0">없음</label>
+          <input type="radio" name="grace" id="g-1" value="1"><label for="g-1">1년</label>
+          <input type="radio" name="grace" id="g-2" value="2"><label for="g-2">2년</label>
+          <input type="radio" name="grace" id="g-3" value="3"><label for="g-3">3년</label>
+        </div>
+      </fieldset>
+
+      <details class="other" id="rate-change">
+        <summary>금리 변동 시뮬레이션 (예: 5년 고정 후 금리 변경)</summary>
+        <div class="fields" style="margin-top:12px;margin-bottom:6px">
+          <div class="field">
+            <label class="label" for="changeYear">변동 시작 연차</label>
+            <div class="input"><input id="changeYear" name="changeYear" inputmode="numeric" data-int value="6"><span class="unit">년차부터</span></div>
+          </div>
+          <div class="field">
+            <label class="label" for="nextRate">바뀌는 금리 (비우면 미적용)</label>
+            <div class="input"><input id="nextRate" name="nextRate" inputmode="decimal" data-decimal placeholder="예: 4.8" value=""><span class="unit">%</span></div>
+          </div>
+        </div>
+        <div class="hint">5년 혼합형 대출의 고정기간이 끝난 뒤 금리가 바뀔 때를 보려면 <b>6년차부터</b>에 예상 금리를 넣어 보세요.</div>
+      </details>
+    </form>
+
+    <div class="result-col" aria-live="polite">
+      <section class="calc-panel result-hero" id="result">
+        <div class="result-head">
+          <div class="k" id="pay-label">첫 달 월 상환액</div>
+          <button type="button" class="share-btn" id="share-btn">조건 링크 복사</button>
+        </div>
+        <div class="big" id="firstPay">—</div>
+        <div class="verdict" id="verdict"></div>
+
+        <div class="stats">
+          <div class="stat"><div class="k">총 상환이자</div><div class="v" id="totalInt">—</div><div class="s" id="int-ratio"></div></div>
+          <div class="stat"><div class="k">총 상환금액</div><div class="v" id="totalPay">—</div><div class="s">원금 + 이자</div></div>
+          <div class="stat"><div class="k" id="alt-k">원금균등 선택 시</div><div class="v" id="alt-v">—</div><div class="s" id="alt-s"></div></div>
+        </div>
+
+        <div class="chart">
+          <div id="chart"></div>
+          <div class="cap">연차별 남은 원금(실선)과 누적 이자(점선) 추이</div>
+        </div>
+
+        <div class="sub-action" id="cross-links"></div>
+      </section>
+
+      <div class="result-cta">
+        <div class="result-cta-text"><b>다구간 금리 변동·전체 360회차 월별 스케줄·PDF 리포트 저장</b>은 앱에서 바로 쓸 수 있습니다.</div>
+        <a class="app-link" data-placement="result_inline" href="https://play.google.com/store/apps/details?id=com.wblee.loan_calculator">앱에서 보기</a>
+      </div>
+    </div>
+  </div>
+
+  <section class="calc-panel" style="margin-top:16px">
+    <h2>연차별 상환 요약표</h2>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>시점</th>
+            <th class="num">해당 월 납입액</th>
+            <th class="num">남은 원금</th>
+            <th class="num">누적 납입 이자</th>
+          </tr>
+        </thead>
+        <tbody id="yearly"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div>
+      <h2>매물 비교·정책대출 진단·PDF 저장까지 앱에서</h2>
+      <p>관심 아파트 A/B/C 자금 비교, 스트레스 DSR 한도, 중도상환·대환 계산 결과를 로그인 없이 내 기기에 자동 저장하세요.</p>
+    </div>
+    <a class="app-link" data-placement="bottom_cta" href="https://play.google.com/store/apps/details?id=com.wblee.loan_calculator">Google Play에서 받기</a>
+  </section>
+
+  <h2>상환 방식, 무엇을 골라야 할까</h2>
+  <div class="card">
+    <table>
+      <thead><tr><th>방식</th><th>월 납입액 특징</th><th>총이자와 DSR 한도</th></tr></thead>
+      <tbody>
+        <tr><td><b>원리금 균등</b></td><td>처음부터 만기까지 매달 같은 금액 납부</td><td>원금균등보다 총이자는 많지만 첫해 상환액이 적어 <b>DSR 한도에 유리</b></td></tr>
+        <tr><td><b>원금 균등</b></td><td>매달 같은 원금 + 남은 잔액 이자 (갈수록 감소)</td><td>초기 부담이 크고 DSR 한도가 줄지만 <b>총이자가 가장 적음</b></td></tr>
+        <tr><td><b>만기 일시</b></td><td>매달 이자만 내고 만기에 원금 전액 상환</td><td>월 부담은 최소지만 총이자가 가장 크고 주담대에서는 제한적</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>두 방식의 구체적인 연차별 차이와 중도 매도 시 유불리는 <a href="/guide/amortization-vs-equal-principal/">원리금균등 vs 원금균등 비교 가이드</a>에서, 금리 상승 시 월 부담 변화는 <a href="/guide/rate-rise-monthly-payment/">금리 1%p 오르면 월 상환액은</a>에서 자세히 볼 수 있습니다.</p>
+
+  <h2>자주 묻는 질문</h2>
+  <details class="faq">
+    <summary>원리금균등과 원금균등 중 은행 주담대에서 많이 쓰는 방식은 무엇인가요?</summary>
+    <p>대부분 원리금균등 상환을 선택합니다. 첫해 연간 원리금이 원금균등보다 약 15~22% 적어 스트레스 DSR 40% 규제 아래에서 대출 한도가 더 많이 나오고, 매달 지출액이 일정해 생활비 관리가 쉽기 때문입니다.</p>
+  </details>
+  <details class="faq">
+    <summary>거치 기간을 설정하면 왜 거치 종료 후 월 납입액이 커지나요?</summary>
+    <p>거치 기간 동안은 원금을 전혀 줄이지 않고 이자만 납부합니다. 예를 들어 30년 만기에 거치 2년을 두면 남은 28년 동안 원금 전체를 나눠 갚아야 하므로 처음부터 30년간 나눠 갚을 때보다 매달 내는 원리금이 늘어납니다.</p>
+  </details>
+  <details class="faq">
+    <summary>중간에 목돈이 생겨 일부를 먼저 갚으면 어떻게 되나요?</summary>
+    <p>대출 실행 후 3년 이내라면 중도상환수수료가 일부 발생할 수 있지만, 남은 원금이 줄어 이후 이자가 크게 절감됩니다. <a href="/prepayment/">중도상환수수료 계산기</a>에서 수수료와 이자 절감액을 바로 비교해 보세요.</p>
+  </details>
+
+  <h2>함께 쓰면 좋은 계산기</h2>
+  <div class="tools grid-2">
+    <a class="tool" href="/stress-dsr/"><span class="tool-tag">한도 확인</span><h3>스트레스 DSR 계산기 →</h3><p>내 연봉과 주택 가격으로 이 금액을 실제로 빌릴 수 있는지 계산합니다.</p></a>
+    <a class="tool" href="/prepayment/"><span class="tool-tag">목돈 상환</span><h3>중도상환수수료 계산기 →</h3><p>여윳돈으로 원금을 줄일 때 수수료 대비 이자 절감 효과를 계산합니다.</p></a>
+  </div>
+
+  <footer class="site">
+    <p>월 단위 단리 산식을 기준으로 한 참고용 계산입니다. 실제 은행 납입액은 일수 계산·휴일 보정에 따라 소폭 달라질 수 있습니다.</p>
+    <p>© 내집플랜 · <a href="/about/">소개</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/terms/">이용약관</a> · 문의 wblee30@gmail.com</p>
+  </footer>
+</main>
+
+<script type="module">
+import { calculateLoan } from '../js/loan-core.js';
+import {
+  attachInputFilters, showKoreanAmounts, wonKorean, manwon, num,
+  tagAppLinks, urlSync, setupShareButton, setupMobileResultBar,
+} from '../js/ui.js';
+
+const form = document.getElementById('form');
+const $ = (id) => document.getElementById(id);
+const keys = ['principal', 'rate', 'years', 'method', 'grace', 'changeYear', 'nextRate'];
+const sync = urlSync(form, keys, {
+  onLoad(p) {
+    if (p.get('nextRate')) $('rate-change').open = true;
+  },
+});
+
+tagAppLinks('loan');
+attachInputFilters(form);
+setupShareButton($('share-btn'), () => sync.toShareUrl());
+const mobileBar = setupMobileResultBar($('result'));
+
+const METHOD_HINTS = {
+  amortization: '매달 내는 원금+이자 합계가 만기까지 일정합니다. 초기 부담이 덜하고 DSR 한도에 유리합니다.',
+  equalPrincipal: '매달 같은 원금을 갚아 이자가 매달 줄어듭니다. 초반 납입액이 가장 크지만 총이자가 가장 적습니다.',
+  bullet: '매달 이자만 내고 만기일에 원금 전액을 갚습니다.',
+};
+
+function simulateWithStep({ principal, annualRate, months, method, graceMonths, changeMonth, nextRate }) {
+  if (!Number.isFinite(nextRate) || changeMonth <= 1 || changeMonth > months) {
+    return calculateLoan({ principal, annualRate, months, method, graceMonths });
+  }
+  const r1 = annualRate / 100 / 12;
+  const r2 = nextRate / 100 / 12;
+  const schedule = [];
+  let balance = principal;
+  const grace = method === 'bullet' ? 0 : Math.max(0, Math.min(graceMonths, months - 1));
+  let amortPayment = 0;
+  let currentRate = null;
+
+  for (let m = 1; m <= months; m++) {
+    const r = m >= changeMonth ? r2 : r1;
+    if (method === 'bullet') {
+      const interest = balance * r;
+      const principalPaid = m === months ? balance : 0;
+      balance -= principalPaid;
+      schedule.push({ month: m, payment: interest + principalPaid, principal: principalPaid, interest, balance });
+    } else if (m <= grace) {
+      const interest = balance * r;
+      schedule.push({ month: m, payment: interest, principal: 0, interest, balance });
+    } else if (method === 'amortization') {
+      if (currentRate !== r || m === grace + 1) {
+        currentRate = r;
+        const remain = months - m + 1;
+        amortPayment = r === 0 ? balance / remain : (balance * r * (1 + r) ** remain) / ((1 + r) ** remain - 1);
+      }
+      const interest = balance * r;
+      let principalPaid = amortPayment - interest;
+      if (m === months || principalPaid > balance) principalPaid = balance;
+      balance -= principalPaid;
+      schedule.push({ month: m, payment: principalPaid + interest, principal: principalPaid, interest, balance });
+    } else {
+      const remain = months - grace;
+      const per = principal / remain;
+      const interest = balance * r;
+      const principalPaid = m === months ? balance : Math.min(balance, per);
+      balance -= principalPaid;
+      schedule.push({ month: m, payment: principalPaid + interest, principal: principalPaid, interest, balance });
+    }
+  }
+  const totalInterest = schedule.reduce((s, e) => s + e.interest, 0);
+  return {
+    schedule,
+    totalInterest,
+    totalPayment: schedule.reduce((s, e) => s + e.payment, 0),
+    firstPayment: schedule.length ? schedule[0].payment : 0,
+  };
+}
+
+function renderChart(schedule, principal, totalInterest) {
+  if (schedule.length < 12) return '';
+  const W = 640, H = 220, L = 10, R = 10, T = 16, B = 34;
+  const maxY = Math.max(principal, totalInterest, 1);
+  const sx = (m) => L + ((m - 1) / Math.max(1, schedule.length - 1)) * (W - L - R);
+  const sy = (v) => T + (1 - v / maxY) * (H - T - B);
+
+  const step = Math.max(1, Math.floor(schedule.length / 60));
+  const balPts = [];
+  const intPts = [];
+  let cumInt = 0;
+  for (let i = 0; i < schedule.length; i++) {
+    cumInt += schedule[i].interest;
+    if (i === 0 || i === schedule.length - 1 || i % step === 0) {
+      balPts.push(`${sx(schedule[i].month).toFixed(1)},${sy(schedule[i].balance).toFixed(1)}`);
+      intPts.push(`${sx(schedule[i].month).toFixed(1)},${sy(cumInt).toFixed(1)}`);
+    }
+  }
+  const years = Math.round(schedule.length / 12);
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="연차별 잔액과 누적 이자 그래프" style="color:var(--muted)">
+    <line x1="${L}" x2="${W - R}" y1="${sy(0)}" y2="${sy(0)}" stroke="currentColor" stroke-opacity=".35"/>
+    <polyline points="${intPts.join(' ')}" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="5 4"/>
+    <polyline points="${balPts.join(' ')}" fill="none" stroke="var(--brand)" stroke-width="2.5" stroke-linejoin="round"/>
+    <text x="${L}" y="${T + 12}" font-size="20" fill="var(--brand)" font-weight="700">원금 ${manwon(principal)}</text>
+    <text x="${W - R}" y="${Math.max(T + 14, sy(totalInterest) - 6)}" font-size="20" fill="var(--accent)" text-anchor="end" font-weight="700">누적이자 ${manwon(totalInterest)}</text>
+    <text x="${L}" y="${H - 6}" font-size="20" fill="currentColor">1년차</text>
+    <text x="${W - R}" y="${H - 6}" font-size="20" fill="currentColor" text-anchor="end">${years}년 만기</text>
+  </svg>`;
+}
+
+function render() {
+  showKoreanAmounts(form);
+  sync.save();
+
+  const principal = num($('principal').value) * 1e4;
+  const annualRate = num($('rate').value);
+  const years = Math.min(50, Math.max(0, Math.round(num($('years').value))));
+  const months = years * 12;
+  const method = form.elements.method.value;
+  $('method-hint').textContent = METHOD_HINTS[method] || '';
+  $('grace-wrap').hidden = method === 'bullet';
+
+  const rawGrace = method === 'bullet' ? 0 : Math.round(num(form.elements.grace.value));
+  const graceYears = Math.max(0, Math.min(rawGrace, Math.max(0, years - 1)));
+  const graceMonths = graceYears * 12;
+
+  const nextRateRaw = $('nextRate').value.trim();
+  const hasStep = nextRateRaw !== '';
+  const nextRate = hasStep ? num(nextRateRaw) : NaN;
+  const changeYear = Math.max(2, Math.round(num($('changeYear').value) || 6));
+  const changeMonth = (changeYear - 1) * 12 + 1;
+
+  if (principal <= 0 || months < 12) {
+    $('firstPay').textContent = '—';
+    $('verdict').textContent = '대출 금액과 기간(1년 이상)을 입력하세요.';
+    ['totalInt', 'totalPay', 'alt-v'].forEach((id) => { $(id).textContent = '—'; });
+    $('chart').innerHTML = '';
+    $('yearly').innerHTML = '';
+    $('cross-links').innerHTML = '';
+    mobileBar.update({ valid: false });
+    return;
+  }
+
+  const res = simulateWithStep({ principal, annualRate, months, method, graceMonths, changeMonth, nextRate });
+  const afterGracePay = graceMonths > 0 && res.schedule[graceMonths] ? res.schedule[graceMonths].payment : res.firstPayment;
+  const stepApplied = hasStep && changeMonth <= months;
+  const stepPay = stepApplied ? res.schedule[changeMonth - 1].payment : null;
+
+  $('pay-label').textContent = graceMonths > 0
+    ? `거치 후 월 상환액 (${graceYears + 1}년차~)`
+    : method === 'equalPrincipal' ? '첫 달 월 상환액 (최대)' : '월 상환액';
+  const mainPay = graceMonths > 0 ? afterGracePay : res.firstPayment;
+  $('firstPay').textContent = wonKorean(mainPay);
+
+  const vParts = [];
+  if (graceMonths > 0) {
+    vParts.push(`처음 ${graceYears}년(거치)은 매달 이자만 ${wonKorean(res.firstPayment)} 납부합니다.`);
+  } else if (method === 'equalPrincipal') {
+    const lastPay = res.schedule[res.schedule.length - 1].payment;
+    vParts.push(`매달 이자가 줄어 마지막 달에는 ${wonKorean(lastPay)}을 냅니다.`);
+  } else if (method === 'bullet') {
+    vParts.push(`매달 이자 ${wonKorean(res.firstPayment)}만 내고 만기에 원금 ${manwon(principal)}을 상환합니다.`);
+  } else {
+    vParts.push(`${years}년 동안 매달 같은 금액(${wonKorean(res.firstPayment)})을 납부합니다.`);
+  }
+  if (stepApplied) {
+    const diff = stepPay - (res.schedule[changeMonth - 2]?.payment ?? mainPay);
+    const sign = diff >= 0 ? '+' : '';
+    vParts.push(`${changeYear}년차(${nextRate}%)부터 월 ${wonKorean(stepPay)} (${sign}${wonKorean(diff)})으로 바뀝니다.`);
+  }
+  $('verdict').textContent = vParts.join(' ');
+
+  $('totalInt').textContent = manwon(res.totalInterest);
+  $('int-ratio').textContent = `원금의 ${Math.round((res.totalInterest / principal) * 100)}%`;
+  $('totalPay').textContent = manwon(res.totalPayment);
+
+  // 반대 상환 방식과 총이자 비교
+  if (method === 'amortization') {
+    const eq = simulateWithStep({ principal, annualRate, months, method: 'equalPrincipal', graceMonths, changeMonth, nextRate });
+    $('alt-k').textContent = '원금균등 선택 시';
+    $('alt-v').textContent = manwon(eq.totalInterest);
+    $('alt-s').textContent = `이자 ${manwon(res.totalInterest - eq.totalInterest)} 절감`;
+  } else {
+    const am = simulateWithStep({ principal, annualRate, months, method: 'amortization', graceMonths, changeMonth, nextRate });
+    $('alt-k').textContent = '원리금균등 선택 시';
+    $('alt-v').textContent = wonKorean(graceMonths > 0 ? am.schedule[graceMonths].payment : am.firstPayment);
+    $('alt-s').textContent = `총이자 ${manwon(am.totalInterest)}`;
+  }
+
+  $('chart').innerHTML = renderChart(res.schedule, principal, res.totalInterest);
+
+  // 연차별 요약표
+  const milestones = new Set([1, 3, 5, 10, 15, 20, 25, 30, 35, 40, years].filter((y) => y >= 1 && y <= years));
+  if (graceYears > 0 && graceYears + 1 <= years) milestones.add(graceYears + 1);
+  if (stepApplied) milestones.add(changeYear);
+  const sortedYears = [...milestones].sort((a, b) => a - b);
+
+  let cum = 0;
+  let prevIdx = 0;
+  const rowsHtml = sortedYears.map((y) => {
+    const endIdx = y * 12;
+    for (let i = prevIdx; i < endIdx; i++) cum += res.schedule[i].interest;
+    prevIdx = endIdx;
+    const firstMonthOfYear = res.schedule[(y - 1) * 12];
+    const endMonthOfYear = res.schedule[endIdx - 1];
+    const tag = stepApplied && y === changeYear ? ' <span class="badge">금리 변경</span>' : '';
+    return `<tr>
+      <td>${y}년차${tag}</td>
+      <td class="num">${wonKorean(firstMonthOfYear.payment)}</td>
+      <td class="num">${manwon(endMonthOfYear.balance)}</td>
+      <td class="num">${manwon(cum)}</td>
+    </tr>`;
+  }).join('');
+  $('yearly').innerHTML = rowsHtml;
+
+  const dsrQuery = new URLSearchParams({
+    loan: String(Math.round(principal / 1e4)),
+    rate: String(annualRate),
+    years: String(years),
+    method,
+  });
+  $('cross-links').innerHTML = `<a href="/stress-dsr/?${dsrQuery}">이 대출액이 내 연봉 한도 안에 드는지 스트레스 DSR 계산기로 확인 →</a>`;
+
+  mobileBar.update({
+    label: `${manwon(principal)} · ${annualRate}% · ${years}년`,
+    value: `월 ${wonKorean(mainPay)} (총이자 ${manwon(res.totalInterest)})`,
+    valid: true,
+  });
+}
+
+sync.load();
+form.addEventListener('input', render);
+form.addEventListener('change', render);
+render();
+</script>
+</body>
+</html>

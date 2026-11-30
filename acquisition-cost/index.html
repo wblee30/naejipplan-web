@@ -11,11 +11,15 @@
 <meta property="og:description" content="취득세·중개보수·인지세·채권 비용과 총 필요 자금 계산">
 <meta property="og:url" content="https://naejipplan.com/acquisition-cost/">
 <meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://naejipplan.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1b5e20">
 <meta name="google-adsense-account" content="ca-pub-7787037944336770">
 <link rel="icon" href="/favicon.png" type="image/png">
+<link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="내집플랜">
+<script>(function(){try{var t=localStorage.getItem("njp-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(_){}})();</script>
 <link rel="stylesheet" href="/css/site.css">
 <script type="application/ld+json">
 {
@@ -34,7 +38,7 @@
 </script>
 <script src="/js/site-app.js" defer></script>
 </head>
-<body>
+<body class="calc-page">
 <header class="site">
   <div class="bar">
     <a class="logo" href="/">내집플랜</a>
@@ -42,41 +46,66 @@
   </div>
 </header>
 
-<main class="wrap">
-  <h1>취득세·부대비용 계산기</h1>
-  <p class="lead">아파트를 살 때는 매매가 말고도 세금과 수수료로 수백만~수천만원이 더 듭니다. 매매가만 넣으면 항목별 비용과 총 필요 자금, 자기자본을 뺀 필요 대출액까지 계산합니다. 입력값은 서버로 전송되지 않습니다.</p>
-  <span class="asof" id="asof">2026년 10월 기준</span>
+<main class="wrap wide">
+  <nav class="calc-tabs" aria-label="계산기 목록">
+    <a href="/stress-dsr/">스트레스 DSR 한도</a>
+    <a href="/loan/">대출 이자·상환</a>
+    <a href="/acquisition-cost/" aria-current="page">취득세·부대비용</a>
+    <a href="/prepayment/">중도상환수수료</a>
+    <a href="/refinance/">대환대출 손익</a>
+  </nav>
 
-  <form class="calc" id="form" autocomplete="off" onsubmit="return false">
-    <h2>매수 조건</h2>
-    <div class="fields">
-      <div class="field">
-        <label class="label" for="price">매매가</label>
-        <div class="input"><input id="price" name="price" inputmode="numeric" data-money value="70,000"><span class="unit">만원</span></div>
-        <div class="korean" data-for="price"></div>
-      </div>
-      <div class="field">
-        <label class="label" for="own">자기자본 (선택)</label>
-        <div class="input"><input id="own" name="own" inputmode="numeric" data-money value="25,000"><span class="unit">만원</span></div>
-        <div class="korean" data-for="own"></div>
-      </div>
+  <section class="hero">
+    <div class="badge-row">
+      <span class="asof" id="asof">2026년 10월 기준</span>
+      <span class="asof subtle">무주택·1주택 유상취득 일반 세율 기준</span>
     </div>
-    <label class="check"><input type="checkbox" id="large" name="large"> 전용면적 85㎡ 초과</label>
-    <label class="check"><input type="checkbox" id="first" name="first"> 생애최초 주택 구입 (취득세 감면)</label>
+    <h1>취득세·부대비용 계산기</h1>
+    <p class="lead">아파트를 살 때는 매매가 말고도 세금과 수수료로 수백만~수천만원이 더 듭니다. 매매가만 넣으면 항목별 비용과 총 필요 자금, 자기자본을 뺀 필요 대출액까지 계산합니다. 입력값은 서버로 전송되지 않습니다.</p>
+    <div class="stale" id="stale" role="status">세율·수수료 기준일로부터 90일이 지났습니다. 최신 세법이 바뀌었을 수 있으니 지자체·위택스에서 확인하세요.</div>
+  </section>
 
-    <div class="result" aria-live="polite">
-      <div class="k">부대비용 합계</div>
-      <div class="big" id="total">—</div>
-      <div class="verdict" id="verdict"></div>
-      <div class="rows" id="rows"></div>
-      <div class="rows" id="need"></div>
-      <p id="dsrlink"></p>
+  <div class="calc-grid">
+    <form class="calc-panel" id="form" autocomplete="off" onsubmit="return false">
+      <h2>매수 조건</h2>
+      <div class="fields">
+        <div class="field full">
+          <label class="label" for="price">매매가</label>
+          <div class="input"><input id="price" name="price" inputmode="numeric" data-money value="70,000"><span class="unit">만원</span></div>
+          <div class="korean" data-for="price"></div>
+          <div class="quick-chips" data-target="price" data-steps="10000,5000,1000"></div>
+        </div>
+        <div class="field full">
+          <label class="label" for="own">보유 자기자본 (선택 — 필요 대출액 계산용)</label>
+          <div class="input"><input id="own" name="own" inputmode="numeric" data-money value="25,000"><span class="unit">만원</span></div>
+          <div class="korean" data-for="own"></div>
+          <div class="quick-chips" data-target="own" data-steps="10000,5000,1000"></div>
+        </div>
+      </div>
+      <label class="check"><input type="checkbox" id="large" name="large"> 전용면적 85㎡ 초과 (농어촌특별세 0.2% 추가)</label>
+      <label class="check"><input type="checkbox" id="first" name="first"> 생애최초 주택 구입 (12억 이하 취득세 최대 200만원 감면)</label>
+      <div class="hint">※ 2주택 이상 또는 조정대상지역 추가 취득 시에는 중과세율이 적용되어 이 계산과 다릅니다.</div>
+    </form>
+
+    <div class="result-col" aria-live="polite">
+      <section class="calc-panel result-hero" id="result">
+        <div class="result-head">
+          <div class="k">부대비용 합계</div>
+          <button type="button" class="share-btn" id="share-btn">조건 링크 복사</button>
+        </div>
+        <div class="big" id="total">—</div>
+        <div class="verdict" id="verdict"></div>
+        <div class="rows" id="rows"></div>
+        <div class="rows" id="need"></div>
+        <div class="sub-action" id="dsrlink"></div>
+      </section>
+
       <div class="result-cta">
         <div class="result-cta-text"><b>관심 매물 A/B/C를 저장해 부대비용·필요 현금·대출 한도를 한 표로 비교</b>하고 PDF로 저장하세요.</div>
         <a class="app-link" data-placement="result_inline" href="https://play.google.com/store/apps/details?id=com.wblee.loan_calculator">앱에서 비교</a>
       </div>
     </div>
-  </form>
+  </div>
 
   <h2>항목별 계산 기준</h2>
   <h3>취득세와 지방교육세</h3>
@@ -111,10 +140,10 @@
   <h3>인지세와 국민주택채권</h3>
   <ul>
     <li><b>인지세</b>: 매매계약서에 붙는 세금입니다. 1억원 이하는 없고, 1억 초과 10억 이하 15만원, 10억 초과 35만원입니다.</li>
-    <li><b>국민주택채권</b>: 소유권 이전 등기 때 사야 하는 채권입니다. 대부분 바로 팔아서 할인된 금액만 부담합니다. 매입 금액과 할인율이 시가표준액과 시장 금리에 따라 달라져, 이 계산기는 매매가의 0.26% 정도로 어림합니다. 공시가격으로 정확히 계산하는 방법과 최근 할인율은 <a href="/guide/registration-cost-housing-bond/">등기 비용과 국민주택채권</a>에 정리했습니다.</li>
+    <li><b>국민주택채권</b>: 소유권 이전 등기 때 사야 하는 채권입니다. 대부분 바로 팔아서 할인된 금액만 부담합니다. 매입 금액과 할인율이 시가표준액과 시장 금리에 따라 달라져, 이 계산기는 매매가의 0.26% 정도로 어림합니다.</li>
   </ul>
 
-  <p>매매가 3억~15억원의 부대비용을 한 표로 비교하려면 <a href="/guide/acquisition-cost-by-price/">집값별 취득세·부대비용 표</a>를, 중개보수만 따로 보려면 <a href="/guide/brokerage-fee-by-price/">중개보수 요율표와 집값별 금액</a>을 보세요. 이 비용이 잔금일에 한꺼번에 나간다는 점을 포함해 날짜별로 필요한 현금은 <a href="/guide/payment-schedule-cash-flow/">계약금·중도금·잔금 일정별 자금 흐름표</a>에 정리했습니다.</p>
+  <p>매매가 3억~15억원의 부대비용을 한 표로 비교하려면 <a href="/guide/acquisition-cost-by-price/">집값별 취득세·부대비용 표</a>를, 중개보수만 따로 보려면 <a href="/guide/brokerage-fee-by-price/">중개보수 요율표와 집값별 금액</a>을, 공시가격 기준 채권 할인과 법무사 보수는 <a href="/guide/registration-cost-housing-bond/">아파트 등기 비용과 국민주택채권</a>을 보세요. 계약일부터 잔금일까지 날짜별 필요 현금은 <a href="/guide/payment-schedule-cash-flow/">계약금·중도금·잔금 일정별 자금 흐름표</a>에 정리했습니다.</p>
 
   <h2>자주 묻는 질문</h2>
   <details class="faq">
@@ -123,7 +152,7 @@
   </details>
   <details class="faq">
     <summary>등기 비용(법무사 수수료)도 포함되나요?</summary>
-    <p>포함하지 않았습니다. 셀프 등기가 아니라면 법무사 수수료와 등기 신청 수수료가 더 들 수 있고, 이사·인테리어 비용도 따로 준비해야 합니다. 등기 때 드는 비용은 <a href="/guide/registration-cost-housing-bond/">아파트 등기 비용 가이드</a>를 참고하세요.</p>
+    <p>포함하지 않았습니다. 셀프 등기가 아니라면 법무사 수수료와 등기 신청 수수료가 수십만원 더 들 수 있고, 이사·인테리어 비용도 따로 준비해야 합니다.</p>
   </details>
   <details class="faq">
     <summary>필요 대출액이 실제로 나올지 어떻게 알 수 있나요?</summary>
@@ -131,15 +160,17 @@
   </details>
 
   <section class="cta">
-    <h2>관심 매물 A/B/C 비교는 앱에서</h2>
-    <p>매물 여러 개를 저장해 부대비용·필요 대출액·월 부담을 한 표로 비교하고 PDF로 저장하세요. 로그인 없이 내 기기에 자동 저장됩니다.</p>
+    <div>
+      <h2>관심 매물 A/B/C 비교는 앱에서</h2>
+      <p>매물 여러 개를 저장해 부대비용·필요 대출액·월 부담을 한 표로 비교하고 PDF로 저장하세요. 로그인 없이 내 기기에 자동 저장됩니다.</p>
+    </div>
     <a class="app-link" data-placement="bottom_cta" href="https://play.google.com/store/apps/details?id=com.wblee.loan_calculator">Google Play에서 받기</a>
   </section>
 
-  <h2>다른 계산기</h2>
-  <div class="tools">
-    <a class="tool" href="/stress-dsr/"><h2>스트레스 DSR 계산기 →</h2><p>연소득과 주택 가격으로 최대 대출 가능액을 계산합니다.</p></a>
-    <a class="tool" href="/prepayment/"><h2>중도상환수수료 계산기 →</h2><p>대출을 먼저 갚을 때 수수료와 줄어드는 이자를 비교합니다.</p></a>
+  <h2>함께 쓰면 좋은 계산기</h2>
+  <div class="tools grid-2">
+    <a class="tool" href="/stress-dsr/"><span class="tool-tag">한도 확인</span><h3>스트레스 DSR 계산기 →</h3><p>연소득과 주택 가격으로 최대 대출 가능액을 계산합니다.</p></a>
+    <a class="tool" href="/loan/"><span class="tool-tag">월 상환액</span><h3>대출 이자·월 상환액 계산기 →</h3><p>필요 대출액을 빌렸을 때 매달 내는 원리금과 총이자를 계산합니다.</p></a>
   </div>
 
   <footer class="site">
@@ -149,15 +180,22 @@
 </main>
 
 <script type="module">
-import { calculateAcquisitionCosts, costsAsOf } from '../js/costs-core.js';
-import { attachInputFilters, showKoreanAmounts, manwon, num, tagAppLinks, urlSync } from '../js/ui.js';
+import { calculateAcquisitionCosts, costsAsOf, costsVerifiedAt } from '../js/costs-core.js';
+import {
+  attachInputFilters, showKoreanAmounts, manwon, num,
+  tagAppLinks, urlSync, setupShareButton, setupMobileResultBar,
+} from '../js/ui.js';
 
 const form = document.getElementById('form');
 const $ = (id) => document.getElementById(id);
 const sync = urlSync(form, ['price', 'own', 'large', 'first']);
 tagAppLinks('acquisition_cost');
 attachInputFilters(form);
+setupShareButton($('share-btn'), () => sync.toShareUrl());
+const mobileBar = setupMobileResultBar($('result'));
+
 $('asof').textContent = costsAsOf.replace(/(\d{4})-(\d{2}) 기준/, (_, y, m) => `${y}년 ${Number(m)}월 기준`);
+if ((Date.now() - new Date(costsVerifiedAt).getTime()) / 86400000 > 90) $('stale').style.display = 'block';
 const row = (k, v, cls = '') => `<div class="row ${cls}"><span>${k}</span><span>${v}</span></div>`;
 const pct = (x) => `${(Math.round(x * 10000) / 100).toFixed(2).replace(/0$/, '')}%`;
 
@@ -166,13 +204,17 @@ function render() {
   sync.save();
   const price = num($('price').value) * 1e4;
   if (price <= 0) {
-    $('total').textContent = '—'; $('verdict').textContent = '매매가를 입력하세요.';
-    $('rows').innerHTML = ''; $('need').innerHTML = ''; $('dsrlink').innerHTML = '';
+    $('total').textContent = '—';
+    $('verdict').textContent = '매매가를 입력하세요.';
+    $('rows').innerHTML = '';
+    $('need').innerHTML = '';
+    $('dsrlink').innerHTML = '';
+    mobileBar.update({ valid: false });
     return;
   }
   const c = calculateAcquisitionCosts({ price, isSmallHouse: !$('large').checked, firstTimeBuyer: $('first').checked });
   $('total').textContent = manwon(c.total);
-  $('verdict').textContent = `매매가의 약 ${pct(c.total / price)}가 더 듭니다.`;
+  $('verdict').textContent = `매매가의 약 ${pct(c.total / price)}가 부대비용으로 더 듭니다.`;
   $('rows').innerHTML = [
     row(`취득세 (${pct(c.taxRate)})`, c.acquisitionTaxReduction > 0
       ? `${manwon(c.acquisitionTax)} (생애최초 ${manwon(c.acquisitionTaxReduction)} 감면)` : manwon(c.acquisitionTax)),
@@ -191,10 +233,16 @@ function render() {
   ].join('');
   if (own > 0 && loan > 0) {
     const q = new URLSearchParams({ price: String(Math.round(price / 1e4)), loan: String(Math.round(loan / 1e4)) });
-    $('dsrlink').innerHTML = `<a href="/stress-dsr/?${q}">이 대출액이 가능한지 스트레스 DSR 계산기로 확인 →</a>`;
+    $('dsrlink').innerHTML = `<a href="/stress-dsr/?${q}">이 대출액(${manwon(loan)})이 가능한지 스트레스 DSR 계산기로 확인 →</a>`;
   } else {
     $('dsrlink').innerHTML = '';
   }
+
+  mobileBar.update({
+    label: own > 0 ? `부대비용 합계 · 필요 대출 ${manwon(loan)}` : `총 필요 자금 ${manwon(needTotal)}`,
+    value: `부대비용 ${manwon(c.total)} (${pct(c.total / price)})`,
+    valid: true,
+  });
 }
 
 sync.load();

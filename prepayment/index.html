@@ -11,11 +11,15 @@
 <meta property="og:description" content="수수료와 이자 절감액을 비교해 중도상환 손익을 계산">
 <meta property="og:url" content="https://naejipplan.com/prepayment/">
 <meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://naejipplan.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1b5e20">
 <meta name="google-adsense-account" content="ca-pub-7787037944336770">
 <link rel="icon" href="/favicon.png" type="image/png">
+<link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="내집플랜">
+<script>(function(){try{var t=localStorage.getItem("njp-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(_){}})();</script>
 <link rel="stylesheet" href="/css/site.css">
 <script type="application/ld+json">
 {
@@ -36,7 +40,7 @@
 </script>
 <script src="/js/site-app.js" defer></script>
 </head>
-<body>
+<body class="calc-page">
 <header class="site">
   <div class="bar">
     <a class="logo" href="/">내집플랜</a>
@@ -44,74 +48,98 @@
   </div>
 </header>
 
-<main class="wrap">
-  <h1>중도상환수수료 계산기</h1>
-  <p class="lead">목돈이 생겼을 때 대출을 먼저 갚으면 이득일까요? 중도상환수수료와 앞으로 줄어드는 이자를 비교해 순이득을 계산합니다. 입력값은 서버로 전송되지 않습니다.</p>
+<main class="wrap wide">
+  <nav class="calc-tabs" aria-label="계산기 목록">
+    <a href="/stress-dsr/">스트레스 DSR 한도</a>
+    <a href="/loan/">대출 이자·상환</a>
+    <a href="/acquisition-cost/">취득세·부대비용</a>
+    <a href="/prepayment/" aria-current="page">중도상환수수료</a>
+    <a href="/refinance/">대환대출 손익</a>
+  </nav>
 
-  <form class="calc" id="form" autocomplete="off" onsubmit="return false">
-    <h2>대출 조건</h2>
-    <div class="fields">
-      <div class="field">
-        <label class="label" for="principal">처음 대출 금액</label>
-        <div class="input"><input id="principal" name="principal" inputmode="numeric" data-money value="30,000"><span class="unit">만원</span></div>
-        <div class="korean" data-for="principal"></div>
-      </div>
-      <div class="field">
-        <label class="label" for="rate">연 이자율</label>
-        <div class="input"><input id="rate" name="rate" inputmode="decimal" data-decimal value="4.0"><span class="unit">%</span></div>
-      </div>
-      <div class="field">
-        <label class="label" for="years">대출 기간</label>
-        <div class="input"><input id="years" name="years" inputmode="numeric" data-int value="30"><span class="unit">년</span></div>
-      </div>
-      <div class="field">
-        <label class="label" for="elapsed">대출 후 지난 기간</label>
-        <div class="input"><input id="elapsed" name="elapsed" inputmode="numeric" data-int value="12"><span class="unit">개월</span></div>
-      </div>
+  <section class="hero">
+    <div class="badge-row">
+      <span class="asof">3년 슬라이딩 수수료</span>
+      <span class="asof subtle">2025년 수수료율 개편(평균 0.65%) 반영</span>
     </div>
-    <fieldset>
-      <legend>상환 방식</legend>
-      <div class="seg">
-        <input type="radio" name="method" id="m-amort" value="amortization" checked><label for="m-amort">원리금 균등</label>
-        <input type="radio" name="method" id="m-princ" value="equalPrincipal"><label for="m-princ">원금 균등</label>
-      </div>
-    </fieldset>
+    <h1>중도상환수수료 계산기</h1>
+    <p class="lead">목돈이 생겼을 때 대출을 먼저 갚으면 이득일까요? 중도상환수수료와 앞으로 줄어드는 이자를 비교해 순이득을 계산합니다. 입력값은 서버로 전송되지 않습니다.</p>
+  </section>
 
-    <h2>중도상환</h2>
-    <div class="fields">
-      <div class="field">
-        <label class="label" for="amount">갚을 금액</label>
-        <div class="input"><input id="amount" name="amount" inputmode="numeric" data-money value="5,000"><span class="unit">만원</span></div>
-        <div class="korean" data-for="amount"></div>
+  <div class="calc-grid">
+    <form class="calc-panel" id="form" autocomplete="off" onsubmit="return false">
+      <h2>대출 조건</h2>
+      <div class="fields">
+        <div class="field full">
+          <label class="label" for="principal">처음 대출 금액</label>
+          <div class="input"><input id="principal" name="principal" inputmode="numeric" data-money value="30,000"><span class="unit">만원</span></div>
+          <div class="korean" data-for="principal"></div>
+          <div class="quick-chips" data-target="principal" data-steps="10000,5000,1000"></div>
+        </div>
+        <div class="field">
+          <label class="label" for="rate">연 이자율</label>
+          <div class="input"><input id="rate" name="rate" inputmode="decimal" data-decimal value="4.0"><span class="unit">%</span></div>
+        </div>
+        <div class="field">
+          <label class="label" for="years">대출 기간</label>
+          <div class="input"><input id="years" name="years" inputmode="numeric" data-int value="30"><span class="unit">년</span></div>
+        </div>
+        <div class="field full">
+          <label class="label" for="elapsed">대출 후 지난 기간</label>
+          <div class="input"><input id="elapsed" name="elapsed" inputmode="numeric" data-int value="12"><span class="unit">개월</span></div>
+        </div>
       </div>
-      <div class="field">
-        <label class="label" for="fee">수수료율</label>
-        <div class="input"><input id="fee" name="fee" inputmode="decimal" data-decimal value="0.6"><span class="unit">%</span></div>
-      </div>
-    </div>
-    <fieldset>
-      <legend>갚은 뒤</legend>
-      <div class="seg">
-        <input type="radio" name="effect" id="e-reduce" value="reducePayment" checked><label for="e-reduce">월 납입액 줄이기</label>
-        <input type="radio" name="effect" id="e-short" value="shortenTerm"><label for="e-short">기간 줄이기</label>
-      </div>
-    </fieldset>
+      <fieldset>
+        <legend>상환 방식</legend>
+        <div class="seg">
+          <input type="radio" name="method" id="m-amort" value="amortization" checked><label for="m-amort">원리금 균등</label>
+          <input type="radio" name="method" id="m-princ" value="equalPrincipal"><label for="m-princ">원금 균등</label>
+        </div>
+      </fieldset>
 
-    <div class="result" aria-live="polite">
-      <div class="k">중도상환 순이득 (이자 절감 − 수수료)</div>
-      <div class="big" id="net">—</div>
-      <div class="verdict" id="verdict"></div>
-      <div class="rows" id="rows"></div>
-      <div class="chart">
-        <div id="chart"></div>
-        <div class="cap">갚는 시점(대출 후 개월)별 순이득. 점선은 수수료가 면제되는 36개월, 점은 지금 입력한 시점입니다.</div>
+      <h2 class="sec-gap">중도상환 조건</h2>
+      <div class="fields">
+        <div class="field full">
+          <label class="label" for="amount">갚을 금액</label>
+          <div class="input"><input id="amount" name="amount" inputmode="numeric" data-money value="5,000"><span class="unit">만원</span></div>
+          <div class="korean" data-for="amount"></div>
+          <div class="quick-chips" data-target="amount" data-steps="5000,1000,500"></div>
+        </div>
+        <div class="field full">
+          <label class="label" for="fee">수수료율 (개편 후 시중은행 평균 약 0.6~0.7%)</label>
+          <div class="input"><input id="fee" name="fee" inputmode="decimal" data-decimal value="0.6"><span class="unit">%</span></div>
+        </div>
       </div>
+      <fieldset style="margin-bottom:0">
+        <legend>갚은 뒤 상환 방식</legend>
+        <div class="seg">
+          <input type="radio" name="effect" id="e-reduce" value="reducePayment" checked><label for="e-reduce">월 납입액 줄이기</label>
+          <input type="radio" name="effect" id="e-short" value="shortenTerm"><label for="e-short">기간 줄이기</label>
+        </div>
+      </fieldset>
+    </form>
+
+    <div class="result-col" aria-live="polite">
+      <section class="calc-panel result-hero" id="result">
+        <div class="result-head">
+          <div class="k">중도상환 순이득 (이자 절감 − 수수료)</div>
+          <button type="button" class="share-btn" id="share-btn">조건 링크 복사</button>
+        </div>
+        <div class="big" id="net">—</div>
+        <div class="verdict" id="verdict"></div>
+        <div class="rows" id="rows"></div>
+        <div class="chart">
+          <div id="chart"></div>
+          <div class="cap">갚는 시점(대출 후 개월)별 순이득. 점선은 수수료가 면제되는 36개월, 점은 지금 입력한 시점입니다.</div>
+        </div>
+      </section>
+
       <div class="result-cta">
         <div class="result-cta-text"><b>금리 변동 구간 시뮬레이션·연도별 상환 스케줄 PDF 저장</b>까지 앱에서 한 번에 확인할 수 있습니다.</div>
         <a class="app-link" data-placement="result_inline" href="https://play.google.com/store/apps/details?id=com.wblee.loan_calculator">앱에서 계산</a>
       </div>
     </div>
-  </form>
+  </div>
 
   <h2>중도상환수수료 계산 방법</h2>
   <p>은행권 주택담보대출의 중도상환수수료는 대부분 <b>3년 슬라이딩</b> 방식입니다. 대출 직후에 갚을수록 수수료가 크고, 시간이 지날수록 줄어들다가 3년이 지나면 없어집니다.</p>
@@ -127,7 +155,7 @@
     <li><b>월 납입액 줄이기</b>: 남은 기간은 그대로 두고 매달 내는 돈을 줄입니다. 생활비 여유가 필요할 때 유리합니다.</li>
     <li><b>기간 줄이기</b>: 매달 내는 돈은 그대로 두고 남은 기간을 줄입니다. 원금이 더 빨리 줄어 <b>이자 절감액이 더 큽니다</b>.</li>
   </ul>
-  <p>위 계산기에서 "갚은 뒤" 선택을 바꿔 두 방식의 이자 차이를 바로 비교할 수 있습니다. 실제로 어느 방식이 가능한지는 은행마다 다르니 상환 전에 확인하세요.</p>
+  <p>위 계산기에서 "갚은 뒤 상환 방식" 선택을 바꿔 두 방식의 이자 차이를 바로 비교할 수 있습니다. 실제로 어느 방식이 가능한지는 은행마다 다르니 상환 전에 확인하세요.</p>
 
   <p>1개월부터 3년까지 갚는 시점별 수수료와 줄어드는 이자, 수수료 면제까지 기다릴 때의 차이는 <a href="/guide/prepayment-fee-by-month/">중도상환수수료, 경과 개월별 표</a>에 정리했습니다. 갚을 돈을 예금에 넣는 경우와의 세후 비교는 <a href="/guide/prepay-vs-deposit/">여윳돈 1천만원, 중도상환 vs 예금</a>에 있습니다.</p>
 
@@ -148,15 +176,17 @@
   </details>
 
   <section class="cta">
-    <h2>대출 시뮬레이션·대환 비교까지 앱에서</h2>
-    <p>상환 스케줄, 금리 변동 시뮬레이션, 대환 비교, PDF 리포트까지 한 앱에서. 로그인 없이 내 기기에 자동 저장됩니다.</p>
+    <div>
+      <h2>대출 시뮬레이션·대환 비교까지 앱에서</h2>
+      <p>상환 스케줄, 금리 변동 시뮬레이션, 대환 비교, PDF 리포트까지 한 앱에서. 로그인 없이 내 기기에 자동 저장됩니다.</p>
+    </div>
     <a class="app-link" data-placement="bottom_cta" href="https://play.google.com/store/apps/details?id=com.wblee.loan_calculator">Google Play에서 받기</a>
   </section>
 
-  <h2>다른 계산기</h2>
-  <div class="tools">
-    <a class="tool" href="/refinance/"><h2>대환대출 계산기 →</h2><p>더 낮은 금리로 갈아탈 때 수수료·부대비용을 빼고도 이득인지, 몇 개월 뒤부터 이득인지 계산합니다.</p></a>
-    <a class="tool" href="/stress-dsr/"><h2>스트레스 DSR 계산기 →</h2><p>연소득과 주택 가격으로 최대 대출 가능액을 계산합니다.</p></a>
+  <h2>함께 쓰면 좋은 계산기</h2>
+  <div class="tools grid-2">
+    <a class="tool" href="/refinance/"><span class="tool-tag">갈아타기</span><h3>대환대출 계산기 →</h3><p>더 낮은 금리로 갈아탈 때 수수료·부대비용을 빼고도 이득인지 계산합니다.</p></a>
+    <a class="tool" href="/loan/"><span class="tool-tag">월 상환액</span><h3>대출 이자·월 상환액 계산기 →</h3><p>상환 방식별 월 납입액과 연차별 남은 원금을 확인합니다.</p></a>
   </div>
 
   <footer class="site">
@@ -167,19 +197,24 @@
 
 <script type="module">
 import { calculatePrepayment, prepaymentBenefitCurve, prepaymentFeeMonths } from '../js/loan-core.js';
-import { attachInputFilters, showKoreanAmounts, manwon, monthsText, num, tagAppLinks, urlSync } from '../js/ui.js';
+import {
+  attachInputFilters, showKoreanAmounts, manwon, monthsText, num,
+  tagAppLinks, urlSync, setupShareButton, setupMobileResultBar,
+} from '../js/ui.js';
 
 const form = document.getElementById('form');
 const $ = (id) => document.getElementById(id);
 const sync = urlSync(form, ['principal', 'rate', 'years', 'elapsed', 'method', 'amount', 'fee', 'effect']);
 tagAppLinks('prepayment');
 attachInputFilters(form);
+setupShareButton($('share-btn'), () => sync.toShareUrl());
+const mobileBar = setupMobileResultBar($('result'));
 
 const row = (k, v, cls = '') => `<div class="row ${cls}"><span>${k}</span><span>${v}</span></div>`;
 
 function chart(curve, current) {
   if (curve.length < 2) return '';
-  const W = 640, H = 260, L = 8, R = 8, T = 14, B = 40;
+  const W = 640, H = 260, L = 12, R = 12, T = 28, B = 40;
   const xs = curve.map((p) => p.month), ys = curve.map((p) => p.netBenefit);
   const x0 = Math.min(...xs), x1 = Math.max(...xs);
   const y0 = Math.min(0, ...ys), y1 = Math.max(0, ...ys);
@@ -187,16 +222,23 @@ function chart(curve, current) {
   const sy = (y) => T + (1 - (y - y0) / (y1 - y0 || 1)) * (H - T - B);
   const pts = curve.map((p) => `${sx(p.month).toFixed(1)},${sy(p.netBenefit).toFixed(1)}`).join(' ');
   const cur = curve.reduce((a, p) => (Math.abs(p.month - current) < Math.abs(a.month - current) ? p : a));
+  const cx = sx(cur.month);
+  const cy = sy(cur.netBenefit);
+  const labelAnchor = cx > W * 0.65 ? 'end' : cx < W * 0.35 ? 'start' : 'middle';
+  const labelDx = labelAnchor === 'end' ? -8 : labelAnchor === 'start' ? 8 : 0;
+  const labelY = Math.max(20, cy - 10);
   const free = prepaymentFeeMonths <= x1
     ? `<line x1="${sx(prepaymentFeeMonths)}" x2="${sx(prepaymentFeeMonths)}" y1="${T}" y2="${H - B}" stroke="currentColor" stroke-opacity=".35" stroke-dasharray="4 4"/>` : '';
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="상환 시점별 순이득 그래프" style="color:var(--muted)">
     <line x1="${L}" x2="${W - R}" y1="${sy(0)}" y2="${sy(0)}" stroke="currentColor" stroke-opacity=".4"/>
+    <text x="${W - R}" y="${Math.max(T + 14, sy(0) - 5)}" font-size="18" fill="currentColor" text-anchor="end">0원</text>
     ${free}
     <polyline points="${pts}" fill="none" stroke="var(--brand)" stroke-width="2.5" stroke-linejoin="round"/>
-    <circle cx="${sx(cur.month)}" cy="${sy(cur.netBenefit)}" r="5" fill="var(--brand)"/>
-    <text x="${L}" y="${H - 8}" font-size="24" fill="currentColor">${x0}개월</text>
-    <text x="${W - R}" y="${H - 8}" font-size="24" fill="currentColor" text-anchor="end">${x1}개월</text>
-    ${prepaymentFeeMonths <= x1 ? `<text x="${sx(prepaymentFeeMonths) + 6}" y="${T + 22}" font-size="22" fill="currentColor">면제 36개월</text>` : ''}
+    <circle cx="${cx}" cy="${cy}" r="5.5" fill="var(--brand)"/>
+    <text x="${cx + labelDx}" y="${labelY}" font-size="20" font-weight="700" fill="var(--brand)" text-anchor="${labelAnchor}">${cur.month}개월: ${manwon(cur.netBenefit)}</text>
+    <text x="${L}" y="${H - 8}" font-size="20" fill="currentColor">${x0}개월 (최대 ${manwon(y1)})</text>
+    <text x="${W - R}" y="${H - 8}" font-size="20" fill="currentColor" text-anchor="end">${x1}개월</text>
+    ${prepaymentFeeMonths <= x1 ? `<text x="${sx(prepaymentFeeMonths) + 6}" y="${H - B - 6}" font-size="19" fill="currentColor">면제 36개월</text>` : ''}
   </svg>`;
 }
 
@@ -214,12 +256,15 @@ function render() {
   if (principal <= 0 || months < 2 || elapsed < 1 || elapsed >= months || input.prepayAmount <= 0) {
     $('net').textContent = '—';
     $('verdict').textContent = '대출 금액·기간·갚을 금액을 입력하세요. 지난 기간은 1개월 이상, 대출 기간보다 짧아야 합니다.';
-    $('rows').innerHTML = ''; $('chart').innerHTML = '';
+    $('rows').innerHTML = '';
+    $('chart').innerHTML = '';
+    mobileBar.update({ valid: false });
     return;
   }
   const r = calculatePrepayment({ ...input, prepayMonth: elapsed });
   $('net').textContent = manwon(r.netBenefit);
   $('net').classList.toggle('loss', r.netBenefit < 0);
+  $('verdict').className = `verdict ${r.netBenefit < 0 ? 'over' : 'ok'}`;
   $('verdict').textContent = r.netBenefit >= 0
     ? `지금 갚으면 수수료를 내고도 ${manwon(r.netBenefit)} 이득입니다.`
     : `지금 갚으면 수수료가 줄어드는 이자보다 ${manwon(-r.netBenefit)} 많습니다.`;
@@ -245,6 +290,13 @@ function render() {
   }
   $('rows').innerHTML = rows.join('');
   $('chart').innerHTML = chart(prepaymentBenefitCurve(input), elapsed);
+
+  mobileBar.update({
+    label: `수수료 ${r.feeExempt ? '0원(면제)' : manwon(r.fee)} · 이자절감 ${manwon(r.interestSaved)}`,
+    value: `순이득 ${manwon(r.netBenefit)}`,
+    isLoss: r.netBenefit < 0,
+    valid: true,
+  });
 }
 
 sync.load();

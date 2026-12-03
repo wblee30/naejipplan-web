@@ -79,7 +79,9 @@
     s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA_MEASUREMENT_ID)}`;
     document.head.appendChild(s);
     return (name, params) => {
-      try { window.gtag('event', name, params); } catch (_) {}
+      try {
+        window.gtag('event', name, Object.assign({ transport_type: 'beacon' }, params));
+      } catch (_) {}
     };
   }
 

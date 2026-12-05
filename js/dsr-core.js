@@ -2,8 +2,8 @@
 // lib/data/regulations.dart)을 그대로 옮긴 것. 규제 수치를 바꿀 때는 앱과 함께 갱신한다.
 // 단위: 금액은 원, 금리는 %(연), 기간은 개월.
 
-export const regulationsAsOf = '2026-10 기준';
-export const regulationsVerifiedAt = '2026-10-01';
+export const regulationsAsOf = '2026-12 기준';
+export const regulationsVerifiedAt = '2026-12-05';
 
 export const bankDsrLimitPercent = 40;
 const dsrBulletMaxYears = 10;

@@ -21,6 +21,8 @@
 <meta name="apple-mobile-web-app-title" content="내집플랜">
 <script>(function(){try{var t=localStorage.getItem("njp-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(_){}})();</script>
 <link rel="stylesheet" href="/css/site.css">
+<script src="/js/sentry-config.js"></script>
+<script src="https://js.sentry-cdn.com/4053a848ef516e303157228a12fbc8f0.min.js" crossorigin="anonymous"></script>
 <script src="/js/site-app.js" defer></script>
 </head>
 <body>
@@ -54,17 +56,25 @@
   </ul>
   <p>브라우저 설정에서 쿠키를 차단해도 계산기는 정상적으로 이용할 수 있습니다.</p>
 
-  <h2>3. 접속 기록</h2>
+  <h2>3. 오류 정보 수집(Sentry)</h2>
+  <p>웹사이트에서 오류가 나면 원인을 찾아 고치기 위해 <b>Sentry</b>(Functional Software, Inc.)로 다음 정보를 보냅니다.</p>
+  <ul>
+    <li>오류 내용과 발생 위치, 오류가 난 페이지 주소(주소 뒤에 붙는 계산기 입력값은 지운 뒤 전송)</li>
+    <li>브라우저와 운영체제 종류, 화면 크기, 페이지 로딩 속도 등 성능 측정값 일부</li>
+  </ul>
+  <p>계산기에 입력한 소득·대출 금액 등 입력값과 쿠키, 이전 방문 페이지 주소는 보내지 않으며, IP 주소는 저장하지 않도록 설정했습니다. 정보는 미국에 있는 Sentry 서버로 암호화해 전송·저장되고 최대 90일 뒤 자동 삭제됩니다(개인정보 처리 위탁 및 국외 이전: 이전받는 자 Functional Software, Inc., 이전 국가 미국, 목적 웹사이트 오류 분석). 브라우저에서 sentry-cdn.com과 sentry.io를 차단하면 전송을 거부할 수 있으며, 계산기 이용에는 영향이 없습니다.</p>
+
+  <h2>4. 접속 기록</h2>
   <p>이 웹사이트는 GitHub Pages에서 호스팅됩니다. 호스팅 제공자는 보안과 서비스 운영을 위해 접속 IP 주소 등 접속 기록을 처리할 수 있으며, 그 내용은 <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub 개인정보 처리방침</a>을 따릅니다. 운영자는 이 접속 기록을 따로 받거나 보관하지 않습니다.</p>
 
-  <h2>4. 외부 링크</h2>
+  <h2>5. 외부 링크</h2>
   <p>이 웹사이트에는 Google Play, 금융위원회(fsc.go.kr), 국토교통부(molit.go.kr), 한국은행(bok.or.kr·ecos.bok.or.kr), 국가법령정보센터(law.go.kr) 등 외부 사이트로 가는 링크가 있습니다. 외부 사이트의 개인정보 처리에는 해당 사이트의 방침이 적용됩니다.</p>
 
-  <h2>5. 문의</h2>
+  <h2>6. 문의</h2>
   <p>개인정보와 관련한 문의는 <a href="mailto:wblee30@gmail.com">wblee30@gmail.com</a>으로 보내 주세요.</p>
 
-  <h2>6. 시행일</h2>
-  <p>이 방침은 2026년 11월 26일부터 시행합니다 (Google Analytics 4 이용 통계 안내 추가; 최초 시행 2026년 10월 25일). 내용이 바뀌면 이 페이지에 변경 사항과 시행일을 게시합니다.</p>
+  <h2>7. 시행일</h2>
+  <p>이 방침은 2026년 12월 12일부터 시행합니다 (Sentry 오류 정보 수집 안내 추가; 이전 개정 2026년 11월 26일 Google Analytics 4 이용 통계 안내 추가; 최초 시행 2026년 10월 25일). 내용이 바뀌면 이 페이지에 변경 사항과 시행일을 게시합니다.</p>
 
   <footer class="site">
     <p>© 내집플랜 · <a href="/about/">소개</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/terms/">이용약관</a> · 문의 wblee30@gmail.com</p>

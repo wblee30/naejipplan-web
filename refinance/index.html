@@ -42,7 +42,7 @@
 <header class="site">
   <div class="bar">
     <a class="logo" href="/">내집플랜</a>
-    <nav><a href="/#tools">계산기</a><a href="/guide/">가이드</a><a href="/about/">소개</a><a class="nav-app app-link" data-placement="header" href="https://play.google.com/store/apps/details?id=com.wblee.loan_calculator">앱 설치</a></nav>
+    <nav><a href="/#tools">계산기</a><a href="/guide/">가이드</a><a href="/about/">소개</a></nav>
   </div>
 </header>
 
@@ -126,11 +126,6 @@
         <div class="verdict" id="verdict"></div>
         <div class="rows" id="rows"></div>
       </section>
-
-      <div class="result-cta">
-        <div class="result-cta-text"><b>대출 조건 저장·금리 변동 시뮬레이션·기준금리 흐름</b>까지 앱에서 언제든 다시 비교하세요.</div>
-        <a class="app-link" data-placement="result_inline" href="https://play.google.com/store/apps/details?id=com.wblee.loan_calculator">앱에서 계산</a>
-      </div>
     </div>
   </div>
 
@@ -185,6 +180,14 @@
     <a class="tool" href="/prepayment/"><span class="tool-tag">목돈 상환</span><h3>중도상환수수료 계산기 →</h3><p>목돈으로 일부를 먼저 갚을 때 수수료와 줄어드는 이자를 비교합니다.</p></a>
     <a class="tool" href="/stress-dsr/"><span class="tool-tag">한도 확인</span><h3>스트레스 DSR 계산기 →</h3><p>대환 심사 시 적용되는 소득·주택 가격별 최대 한도를 계산합니다.</p></a>
   </div>
+
+  <h2>근거</h2>
+  <ul class="note">
+    <li>3년 경과 후 중도상환수수료 부과 금지: <a href="https://www.law.go.kr/법령/금융소비자보호에관한법률">금융소비자 보호에 관한 법률</a> 제20조</li>
+    <li>중도상환수수료 부과체계 개편(2025년 1월 13일 시행, 실제 비용 안에서만 부과): <a href="https://www.fsc.go.kr/no010101">금융위원회 보도자료</a></li>
+    <li>회수 기간은 매달 두 대출의 이자 차이를 쌓아 수수료와 부대비용을 넘는 달로 계산하며, 월 납입액 차이에 섞인 원금은 빼고 봅니다.</li>
+    <li>모든 금액은 내집플랜 계산 모듈로 브라우저 안에서 계산합니다. 앱과 같은 계산 규칙과 테스트 기대값을 쓰며, 검수 방식은 <a href="/about/">소개</a>에 정리했습니다.</li>
+  </ul>
 
   <footer class="site">
     <p>은행권 주택담보대출 일반 기준을 단순화한 참고용 계산입니다. 실제 금리·비용·심사 결과는 금융기관에 확인하세요.</p>

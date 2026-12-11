@@ -62,7 +62,7 @@
 <header class="site">
   <div class="bar">
     <a class="logo" href="/">내집플랜</a>
-    <nav><a href="/#tools">계산기</a><a href="/guide/">가이드</a><a href="/about/">소개</a><a class="nav-app app-link" data-placement="header" href="https://play.google.com/store/apps/details?id=com.wblee.loan_calculator">앱 설치</a></nav>
+    <nav><a href="/#tools">계산기</a><a href="/guide/">가이드</a><a href="/about/">소개</a></nav>
   </div>
 </header>
 
@@ -162,11 +162,6 @@
 
         <div class="sub-action" id="cross-links"></div>
       </section>
-
-      <div class="result-cta">
-        <div class="result-cta-text"><b>다구간 금리 변동·전체 360회차 월별 스케줄·PDF 리포트 저장</b>은 앱에서 바로 쓸 수 있습니다.</div>
-        <a class="app-link" data-placement="result_inline" href="https://play.google.com/store/apps/details?id=com.wblee.loan_calculator">앱에서 보기</a>
-      </div>
     </div>
   </div>
 
@@ -227,6 +222,13 @@
     <a class="tool" href="/stress-dsr/"><span class="tool-tag">한도 확인</span><h3>스트레스 DSR 계산기 →</h3><p>내 연봉과 주택 가격으로 이 금액을 실제로 빌릴 수 있는지 계산합니다.</p></a>
     <a class="tool" href="/prepayment/"><span class="tool-tag">목돈 상환</span><h3>중도상환수수료 계산기 →</h3><p>여윳돈으로 원금을 줄일 때 수수료 대비 이자 절감 효과를 계산합니다.</p></a>
   </div>
+
+  <h2>근거</h2>
+  <ul class="note">
+    <li>원리금균등 월 상환액 = 원금 × r(1+r)ⁿ ÷ ((1+r)ⁿ − 1), 원금균등 월 상환액 = 원금 ÷ n + 잔액 × r (r = 연 금리 ÷ 12, n = 개월 수). 거치 기간에는 이자만 내고, 남은 기간에 원금을 나눠 갚는 것으로 계산합니다.</li>
+    <li>중도상환수수료(대출 후 3년 이내만 부과): <a href="https://www.law.go.kr/법령/금융소비자보호에관한법률">금융소비자 보호에 관한 법률</a> 제20조</li>
+    <li>모든 금액은 내집플랜 계산 모듈로 브라우저 안에서 계산합니다. 앱과 같은 계산 규칙과 테스트 기대값을 쓰며, 검수 방식은 <a href="/about/">소개</a>에 정리했습니다.</li>
+  </ul>
 
   <footer class="site">
     <p>월 단위 단리 산식을 기준으로 한 참고용 계산입니다. 실제 은행 납입액은 일수 계산·휴일 보정에 따라 소폭 달라질 수 있습니다.</p>

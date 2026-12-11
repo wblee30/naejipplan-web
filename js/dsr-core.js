@@ -3,7 +3,7 @@
 // 단위: 금액은 원, 금리는 %(연), 기간은 개월.
 
 export const regulationsAsOf = '2026-12 기준';
-export const regulationsVerifiedAt = '2026-12-05';
+export const regulationsVerifiedAt = '2026-12-11';
 
 export const bankDsrLimitPercent = 40;
 const dsrBulletMaxYears = 10;
@@ -133,7 +133,7 @@ export function regulationFor({ region, buyer, price, annualIncome = 0 }) {
         stage2Ratios: true,
         notes: [
           firstTime ? '지방 생애최초 LTV 80%' : '지방 LTV 70%',
-          '스트레스 금리 0.75%p, 혼합형·주기형 반영비율 2단계 (지방 주담대 완화, 2026.12.31까지)',
+          '스트레스 금리 0.75%p, 혼합형·주기형 반영비율 2단계 (지방 주담대 완화, 2027.6.30까지)',
         ],
       };
       break;

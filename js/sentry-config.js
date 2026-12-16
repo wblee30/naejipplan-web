@@ -36,7 +36,26 @@
     return crumb;
   }
 
-  var api = { stripQuery: stripQuery, scrubRequest: scrubRequest, scrubBreadcrumb: scrubBreadcrumb };
+  // 개인정보처리방침에 없는 화면 녹화(Session Replay)는 Sentry 화면 설정과 상관없이 끕니다.
+  function buildOptions() {
+    return {
+      environment: 'production',
+      sendDefaultPii: false,
+      allowUrls: [/^https:\/\/(www\.)?naejipplan\.com\//],
+      tracesSampleRate: 0.1,
+      enableLogs: true,
+      replaysSessionSampleRate: 0,
+      replaysOnErrorSampleRate: 0,
+      integrations: function (defaults) {
+        return defaults.filter(function (i) { return i && i.name !== 'Replay'; });
+      },
+      beforeSend: scrubRequest,
+      beforeSendTransaction: scrubRequest,
+      beforeBreadcrumb: scrubBreadcrumb,
+    };
+  }
+
+  var api = { stripQuery: stripQuery, scrubRequest: scrubRequest, scrubBreadcrumb: scrubBreadcrumb, buildOptions: buildOptions };
 
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = api;
@@ -44,15 +63,6 @@
   }
 
   root.sentryOnLoad = function () {
-    root.Sentry.init({
-      environment: 'production',
-      sendDefaultPii: false,
-      allowUrls: [/^https:\/\/(www\.)?naejipplan\.com\//],
-      tracesSampleRate: 0.1,
-      enableLogs: true,
-      beforeSend: scrubRequest,
-      beforeSendTransaction: scrubRequest,
-      beforeBreadcrumb: scrubBreadcrumb,
-    });
+    root.Sentry.init(buildOptions());
   };
 })(typeof window !== 'undefined' ? window : globalThis);

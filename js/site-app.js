@@ -205,8 +205,18 @@
       calcForm.addEventListener('change', onInteract, { once: true });
     }
 
+    // 가이드 본문의 계산기 버튼 클릭 추적
+    document.querySelectorAll('a.calc-cta-btn').forEach((a) => {
+      a.addEventListener('click', () => {
+        track('guide_calc_click', { campaign: meta.campaign, target: new URL(a.href).pathname, os });
+      });
+    });
+
     // 3) iOS 방문자 분기: 설치 불가한 Play 버튼 대신 홈 화면 추가 안내로 전환
     if (os === 'ios') {
+      // 가이드 본문의 앱 텍스트 링크는 iPhone에서 쓸 수 없어 숨긴다
+      document.querySelectorAll('.app-inline').forEach((p) => { p.hidden = true; });
+
       const standalone = isStandaloneIos();
       document.querySelectorAll('header.site a[data-placement="header"]').forEach((a) => {
         if (standalone) {

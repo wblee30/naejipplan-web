@@ -496,3 +496,39 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; overflow
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .stats .stat:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
+
+/* ---------- 첫 화면 (body.home) ---------- */
+body.home header.site .bar { justify-content: flex-start; }
+body.home header.site nav { flex: 1; gap: 4px; font-size: 15px; }
+body.home header.site nav > a, .calc-menu summary { color: var(--text); font-weight: 700; padding: 6px 10px; border-radius: 8px; white-space: nowrap; }
+body.home header.site nav > a:hover { color: var(--brand); background: var(--surface-2); }
+body.home .theme-toggle { margin-left: auto; }
+.calc-menu { position: relative; }
+.calc-menu summary { list-style: none; cursor: pointer; color: var(--brand); background: var(--brand-soft); }
+.calc-menu summary::-webkit-details-marker { display: none; }
+.calc-menu summary::after { content: ""; display: inline-block; width: 6px; height: 6px; margin: 0 2px 3px 7px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.calc-menu-list { position: absolute; top: calc(100% + 6px); left: 0; z-index: 20; min-width: 200px; padding: 6px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 8px 24px rgba(0, 0, 0, .14); }
+body.home .calc-menu-list a { display: block; padding: 9px 12px; border-radius: 8px; color: var(--text); }
+body.home .calc-menu-list a:hover, body.home .calc-menu-list a:focus-visible { color: var(--brand); background: var(--surface-2); }
+.home-top a.tool.featured { margin-top: 20px; border-color: var(--brand); background: linear-gradient(180deg, var(--brand-soft) 0%, var(--surface) 62%); }
+.home-calcs { margin-top: 12px; }
+.tool-go { display: none; }
+@media (max-width: 520px) {
+  body.home header.site nav { gap: 0; font-size: 14px; }
+  body.home header.site nav > a, .calc-menu summary { padding: 6px 8px; }
+}
+@media (min-width: 900px) {
+  body.home .wrap, body.home header.site .bar { max-width: 1072px; }
+  .home-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: center; padding-top: 24px; }
+  .home-top .hero { padding: 0; }
+  .home-top h1 { font-size: 38px; }
+  .home-top a.tool.featured { margin-top: 0; padding: 24px; }
+  .home-top a.tool.featured h2 { font-size: 21px; }
+  .tool-go { display: block; margin-top: 16px; padding: 10px; border-radius: 10px; text-align: center; font-weight: 700; background: var(--brand); color: var(--on-brand); }
+  .home-calcs { margin-top: 24px; }
+  .home-body { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 40px; align-items: start; }
+  .home-body aside .tools { grid-template-columns: minmax(0, 1fr); margin-top: 0; }
+  .home-body aside a.tool { padding: 14px 16px; }
+  .home-body aside a.tool h3 { font-size: 16px; }
+}
+@media (min-width: 1060px) { .tools.home-calcs { grid-template-columns: repeat(4, minmax(0, 1fr)); } }

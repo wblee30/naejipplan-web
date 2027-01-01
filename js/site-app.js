@@ -147,6 +147,15 @@
       }
     });
 
+    // 계산기 펼침 메뉴: 바깥 클릭이나 Esc로 닫는다
+    const menu = nav.querySelector('.calc-menu');
+    if (menu) {
+      document.addEventListener('click', (e) => { if (!menu.contains(e.target)) menu.open = false; });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); }
+      });
+    }
+
     // 다크/라이트 테마 수동 전환 버튼
     if (!nav.querySelector('.theme-toggle')) {
       const btn = document.createElement('button');

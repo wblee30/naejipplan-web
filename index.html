@@ -25,7 +25,7 @@
 <script src="https://js.sentry-cdn.com/4053a848ef516e303157228a12fbc8f0.min.js" crossorigin="anonymous"></script>
 <script src="/js/site-app.js" defer></script>
 </head>
-<body class="home">
+<body class="wide-page home">
 <header class="site">
   <div class="bar">
     <a class="logo" href="/">내집플랜</a>
@@ -158,14 +158,5 @@
     <p>© 내집플랜 · <a href="/about/">소개</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/terms/">이용약관</a> · 문의 wblee30@gmail.com</p>
   </footer>
 </main>
-<script>
-(function () {
-  var menu = document.querySelector('.calc-menu');
-  document.addEventListener('click', function (e) { if (!menu.contains(e.target)) menu.open = false; });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); }
-  });
-})();
-</script>
 </body>
 </html>

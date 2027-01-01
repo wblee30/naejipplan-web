@@ -25,11 +25,23 @@
 <script src="https://js.sentry-cdn.com/4053a848ef516e303157228a12fbc8f0.min.js" crossorigin="anonymous"></script>
 <script src="/js/site-app.js" defer></script>
 </head>
-<body>
+<body class="wide-page">
 <header class="site">
   <div class="bar">
     <a class="logo" href="/">내집플랜</a>
-    <nav><a href="/#tools">계산기</a><a href="/guide/">가이드</a><a href="/about/">소개</a></nav>
+    <nav>
+      <details class="calc-menu">
+        <summary>계산기</summary>
+        <div class="calc-menu-list">
+          <a href="/stress-dsr/">스트레스 DSR 한도</a>
+          <a href="/loan/">대출 이자·월 상환액</a>
+          <a href="/acquisition-cost/">취득세·부대비용</a>
+          <a href="/prepayment/">중도상환수수료</a>
+          <a href="/refinance/">대환대출 손익</a>
+        </div>
+      </details>
+      <a href="/guide/">가이드</a><a href="/about/">소개</a>
+    </nav>
   </div>
 </header>
 
@@ -45,7 +57,7 @@
     <button type="button" class="filter-chip" data-cat="rate" aria-pressed="false">금리·기간·방식 비교 (5)</button>
   </div>
 
-  <div class="tools" id="guide-list">
+  <div class="tools guide-list" id="guide-list">
     <a class="tool" data-cat="limit" href="/guide/dsr-limit-by-income/"><span class="tool-tag">대출 한도·DSR</span><h2>연봉별 주담대 한도표 (2026년 12월, 스트레스 DSR 반영) →</h2><p>연소득 3천만원부터 1억2천만원까지, 스트레스 DSR을 반영한 주택담보대출 최대 한도를 수도권·지방, 변동·혼합형별로 정리했습니다.</p></a>
     <a class="tool" data-cat="limit" href="/guide/dual-income-dsr/"><span class="tool-tag">대출 한도·DSR</span><h2>맞벌이 부부 소득 합산 시 주담대 한도표와 주의할 점 →</h2><p>부부 연봉 조합별 단독 신청 대비 합산 한도와, 배우자 신용대출도 함께 합산되어 단독보다 불리해지는 역전 구간, 규제지역 연소득 9천만원 경계를 계산했습니다.</p></a>
     <a class="tool" data-cat="limit" href="/guide/self-employed-freelancer-income/"><span class="tool-tag">대출 한도·DSR</span><h2>자영업자·프리랜서 주담대 소득 인정 방식과 한도 계산 →</h2><p>매출이 아니라 경비를 뺀 소득금액으로 보는 이유, 국민연금 월 보험료 × 114로 계산하는 인정소득(5천만원 한도), 배우자와 합산할 수 없는 경우를 계산했습니다.</p></a>

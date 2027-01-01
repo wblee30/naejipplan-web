@@ -31,25 +31,51 @@
 <script src="https://js.sentry-cdn.com/4053a848ef516e303157228a12fbc8f0.min.js" crossorigin="anonymous"></script>
 <script src="/js/site-app.js" defer></script>
 </head>
-<body>
+<body class="wide-page">
 <header class="site">
   <div class="bar">
     <a class="logo" href="/">내집플랜</a>
-    <nav><a href="/#tools">계산기</a><a href="/guide/">가이드</a><a href="/about/">소개</a></nav>
+    <nav>
+      <details class="calc-menu">
+        <summary>계산기</summary>
+        <div class="calc-menu-list">
+          <a href="/stress-dsr/">스트레스 DSR 한도</a>
+          <a href="/loan/">대출 이자·월 상환액</a>
+          <a href="/acquisition-cost/">취득세·부대비용</a>
+          <a href="/prepayment/">중도상환수수료</a>
+          <a href="/refinance/">대환대출 손익</a>
+        </div>
+      </details>
+      <a href="/guide/">가이드</a><a href="/about/">소개</a>
+    </nav>
   </div>
 </header>
 
 <main class="wrap">
+  <div class="guide-body">
+  <article>
   <p class="crumb"><a href="/guide/">가이드</a></p>
   <h1>아파트 중개보수(복비) 요율표와 집값별 금액</h1>
   <p class="note">2026년 12월 기준 · 작성 2026.11.21 · 갱신 2026.12.06 · 내집플랜</p>
 
   <p class="lead">아파트를 살 때 취득세 다음으로 큰 부대비용이 공인중개사 중개보수입니다. 흔히 "복비"라고 부르는데, 집값 구간마다 상한 요율이 달라서 8억 9,900만원과 9억원처럼 100만원 차이에 중개보수는 90만원 넘게 벌어지기도 합니다. 요율표를 정리하고, 매매가별 금액을 부가세까지 넣어 계산했습니다.</p>
+  <figure class="key-chart">
+    <p class="key-cap">7억 아파트 중개보수 상한 (부가세 별도)</p>
+    <p class="key-num">280만원</p>
+    <figcaption>매매가별 중개보수 상한</figcaption>
+    <ul>
+      <li><span>5억</span><i style="--w:19.0%" aria-hidden="true"></i><b>200만원</b></li>
+      <li class="on"><span>7억</span><i style="--w:26.7%" aria-hidden="true"></i><b>280만원</b></li>
+      <li><span>9억</span><i style="--w:42.9%" aria-hidden="true"></i><b>450만원</b></li>
+      <li><span>12억</span><i style="--w:68.6%" aria-hidden="true"></i><b>720만원</b></li>
+      <li><span>15억</span><i style="--w:100.0%" aria-hidden="true"></i><b>1,050만원</b></li>
+    </ul>
+  </figure>
   <div class="card assume">
     <p><b>계산 조건</b> — 주택(아파트) 매매, 공인중개사법 시행규칙의 상한 요율(2021년 10월 19일 개정) 기준. 표의 금액은 <b>상한</b>이며 실제 금액은 이 안에서 협의합니다. 부가세 포함 금액은 중개사무소가 일반과세자(10%)인 경우입니다. 중개보수는 매수자와 매도자가 각각 냅니다.</p>
   </div>
 
-  <h2>주택 매매 중개보수 상한 요율표</h2>
+  <h2 id="s1">주택 매매 중개보수 상한 요율표</h2>
   <div class="card">
     <table>
       <thead><tr><th>거래금액</th><th class="num">상한 요율</th><th class="num">한도액</th></tr></thead>
@@ -70,7 +96,7 @@
     <div class="calc-cta-text"><b>중개보수에 취득세·채권 비용까지 합치면 얼마일까?</b> — 매매가 하나로 등기 전 준비할 부대비용 전체를 합산합니다.</div>
     <a class="calc-cta-btn" href="/acquisition-cost/?price=85000">전체 부대비용 계산 →</a>
   </div>
-  <h2>매매가별 중개보수 (상한)</h2>
+  <h2 id="s2">매매가별 중개보수 (상한)</h2>
   <div class="card">
     <table>
       <thead><tr><th>매매가</th><th class="num">중개보수</th><th class="num">부가세 포함</th><th class="num">양쪽 합계</th></tr></thead>
@@ -94,7 +120,7 @@
   </div>
   <p>매수자 한 사람 기준으로 보면, 부가세 포함 중개보수는 5억원 아파트 220만원, 10억원 아파트 550만원, 15억원 아파트 1,155만원입니다. 집값이 3배가 될 때 중개보수는 5배 넘게 늘어납니다. 구간이 올라갈수록 요율 자체가 높아지기 때문입니다.</p>
 
-  <h2>경계에서 뛰는 중개보수</h2>
+  <h2 id="s3">경계에서 뛰는 중개보수</h2>
   <p>요율이 구간별로 정해지다 보니, 구간 경계 바로 아래와 위에서 금액이 크게 달라집니다. 한쪽(부가세 별도) 상한 기준입니다.</p>
   <div class="card">
     <table>
@@ -112,7 +138,7 @@
   <p>9억원 경계는 특히 겹치는 것이 많습니다. 1주택 취득세율이 9억원 초과에서 3%로 올라가고, 중개보수 상한 요율도 9억원 이상에서 0.4%에서 0.5%로 바뀝니다. 매매가가 9억원 언저리라면 중개보수와 취득세를 함께 계산해 보는 것이 좋습니다(<a href="/guide/acquisition-cost-by-price/">집값별 취득세·부대비용 표</a>).</p>
   <p>참고로 2억원 미만 구간에는 한도액이 있어 1억 9,900만원 거래의 상한은 99만 5천원이 아니라 80만원입니다. 그래서 2억원 바로 아래와 2억원의 중개보수 상한은 똑같이 80만원입니다.</p>
 
-  <h2>부대비용에서 중개보수가 차지하는 비중</h2>
+  <h2 id="s4">부대비용에서 중개보수가 차지하는 비중</h2>
   <p>전용 85㎡ 이하 아파트를 1주택으로 살 때, 취득세·지방교육세·중개보수·인지세·국민주택채권 할인 비용을 더한 부대비용 중 중개보수(부가세 별도 상한)가 차지하는 비중입니다.</p>
   <div class="card">
     <table>
@@ -128,7 +154,7 @@
   </div>
   <p>6억원 이하에서는 중개보수가 부대비용의 5분의 1을 넘습니다. 취득세가 1%로 낮은 구간이라 상대적으로 중개보수 비중이 큽니다. 9억원부터는 취득세가 3%로 올라 비중이 12%로 내려갔다가, 12억·15억원 구간에서 요율이 다시 오르며 조금씩 늘어납니다. 부가세를 포함하면 비중은 이보다 약간 큽니다.</p>
 
-  <h2>협의할 때 알아 둘 것</h2>
+  <h2 id="s5">협의할 때 알아 둘 것</h2>
   <ul>
     <li><b>상한은 최고치입니다.</b> 법령의 요율은 받을 수 있는 최대이고 실제 금액은 협의로 정합니다. 계약서를 쓰기 전에, 가능하면 매물을 소개받는 단계에서 금액을 정해 두는 편이 분쟁이 적습니다.</li>
     <li><b>상한을 넘으면 위법입니다.</b> 중개사가 상한을 넘는 금액을 요구하거나 받는 것은 금지되며, 받은 경우 초과분은 돌려받을 수 있습니다.</li>
@@ -137,7 +163,7 @@
     <li><b>지역 조례를 확인하세요.</b> 주택 중개보수는 시행규칙 범위 안에서 시·도 조례로 정합니다. 대부분 같은 요율을 쓰지만 계약 전에 해당 지역 기준을 확인하는 것이 안전합니다.</li>
   </ul>
 
-  <h2>자주 묻는 질문</h2>
+  <h2 id="s6">자주 묻는 질문</h2>
   <h3>10억원 아파트를 사면 중개보수는 얼마인가요?</h3>
   <p>상한 요율 0.5%로 최대 500만원, 부가세를 더하면 550만원입니다. 매도자도 같은 금액을 따로 내므로 거래 한 건에 양쪽 합계는 최대 1,100만원입니다.</p>
   <h3>중개보수는 꼭 상한 요율만큼 내야 하나요?</h3>
@@ -145,10 +171,10 @@
   <h3>중개보수에도 부가세가 붙나요?</h3>
   <p>일반과세자 중개사무소라면 중개보수의 10%가 더해집니다. 간이과세자는 다르므로 계약 전에 영수증 발급과 함께 확인하세요.</p>
 
-  <h2>내 매물로 계산하려면</h2>
+  <h2 id="s7">내 매물로 계산하려면</h2>
   <p><a href="/acquisition-cost/?price=90000">취득세·부대비용 계산기</a>에 매매가를 넣으면 중개보수 상한과 취득세·지방교육세·인지세·채권 비용을 합친 부대비용, 필요한 대출액까지 한 번에 계산됩니다. 링크는 9억원 예시가 입력된 상태로 열립니다.</p>
 
-  <h2>근거</h2>
+  <h2 id="s8">근거</h2>
   <ul class="note">
     <li>중개보수 상한 요율·한도액: <a href="https://www.law.go.kr/법령/공인중개사법시행규칙">공인중개사법 시행규칙</a> 제20조 및 별표 1 (2021년 10월 19일 개정)</li>
     <li>중개보수 초과 수수 금지: <a href="https://www.law.go.kr/법령/공인중개사법">공인중개사법</a> 제32조·제33조</li>
@@ -167,6 +193,25 @@
     <a class="tool" href="/guide/acquisition-cost-by-price/"><h2>집값별 취득세·부대비용 표 (3억~15억) →</h2><p>취득세·지방교육세·중개보수·인지세·채권 비용을 합산한 부대비용 표와 9억 경계에서 실제로 늘어나는 금액을 정리했습니다.</p></a>
     <a class="tool" href="/guide/cash-by-house-price/"><h2>5억·9억·12억 아파트, 필요한 현금은 얼마일까 →</h2><p>집값별 필요 현금을 지역·연소득별로 계산하고, 보유 현금으로 살 수 있는 최대 매매가도 정리했습니다.</p></a>
     <a class="tool" href="/guide/cash-for-700m-apartment/"><h2>7억 아파트, 현금은 실제로 얼마 있어야 할까 →</h2><p>7억원 아파트의 대출 한도, 부대비용, 필요 현금, 월 상환액을 지역·연소득별로 한 표로 봅니다.</p></a>
+  </div>
+
+  </article>
+  <aside class="guide-side">
+    <nav aria-label="목차">
+      <p>이 글의 순서</p>
+      <ol>
+        <li><a href="#s1">주택 매매 중개보수 상한 요율표</a></li>
+        <li><a href="#s2">매매가별 중개보수 (상한)</a></li>
+        <li><a href="#s3">경계에서 뛰는 중개보수</a></li>
+        <li><a href="#s4">부대비용에서 중개보수가 차지하는 비중</a></li>
+        <li><a href="#s5">협의할 때 알아 둘 것</a></li>
+        <li><a href="#s6">자주 묻는 질문</a></li>
+        <li><a href="#s7">내 매물로 계산하려면</a></li>
+        <li><a href="#s8">근거</a></li>
+      </ol>
+    </nav>
+    <a class="calc-cta-btn" href="/acquisition-cost/?price=85000">전체 부대비용 계산 →</a>
+  </aside>
   </div>
 
   <footer class="site">

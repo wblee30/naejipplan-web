@@ -51,43 +51,47 @@
 
   <div class="filter-chips" role="toolbar" aria-label="주제별 필터">
     <button type="button" class="filter-chip" data-cat="all" aria-pressed="true">전체 (27)</button>
-    <button type="button" class="filter-chip" data-cat="limit" aria-pressed="false">대출 한도·정책·용어 (10)</button>
-    <button type="button" class="filter-chip" data-cat="cash" aria-pressed="false">필요 현금·세금·등기 (9)</button>
-    <button type="button" class="filter-chip" data-cat="repay" aria-pressed="false">중도상환·대환 (3)</button>
-    <button type="button" class="filter-chip" data-cat="rate" aria-pressed="false">금리·기간·방식 비교 (5)</button>
+    <button type="button" class="filter-chip" data-cat="limit" aria-pressed="false">얼마까지 빌릴까 (10)</button>
+    <button type="button" class="filter-chip" data-cat="cash" aria-pressed="false">현금은 얼마나 (9)</button>
+    <button type="button" class="filter-chip" data-cat="repay" aria-pressed="false">갚을까 갈아탈까 (3)</button>
+    <button type="button" class="filter-chip" data-cat="rate" aria-pressed="false">금리·기간 고르기 (5)</button>
   </div>
 
   <div class="tools guide-list" id="guide-list">
-    <a class="tool" data-cat="limit" href="/guide/dsr-limit-by-income/"><span class="tool-tag">대출 한도·DSR</span><h2>연봉별 주담대 한도표 (2026년 12월, 스트레스 DSR 반영) →</h2><p>연소득 3천만원부터 1억2천만원까지, 스트레스 DSR을 반영한 주택담보대출 최대 한도를 수도권·지방, 변동·혼합형별로 정리했습니다.</p></a>
-    <a class="tool" data-cat="limit" href="/guide/dual-income-dsr/"><span class="tool-tag">대출 한도·DSR</span><h2>맞벌이 부부 소득 합산 시 주담대 한도표와 주의할 점 →</h2><p>부부 연봉 조합별 단독 신청 대비 합산 한도와, 배우자 신용대출도 함께 합산되어 단독보다 불리해지는 역전 구간, 규제지역 연소득 9천만원 경계를 계산했습니다.</p></a>
-    <a class="tool" data-cat="limit" href="/guide/self-employed-freelancer-income/"><span class="tool-tag">대출 한도·DSR</span><h2>자영업자·프리랜서 주담대 소득 인정 방식과 한도 계산 →</h2><p>매출이 아니라 경비를 뺀 소득금액으로 보는 이유, 국민연금 월 보험료 × 114로 계산하는 인정소득(5천만원 한도), 배우자와 합산할 수 없는 경우를 계산했습니다.</p></a>
-    <a class="tool" data-cat="limit" href="/guide/first-time-buyer-benefits/"><span class="tool-tag">생애최초·정책</span><h2>생애최초 주택 구입 혜택 총정리 — LTV 70~80%와 취득세 200만원 감면 →</h2><p>규제지역에서 생애최초로 2억원 넘게 늘어나는 구간과 DSR에 막혀 0원인 구간, 12억 이하 취득세 감면·추징 요건을 정리했습니다.</p></a>
-    <a class="tool" data-cat="limit" href="/guide/gov-loan-vs-bank-mortgage/"><span class="tool-tag">생애최초·정책</span><h2>디딤돌·신생아특례·보금자리론 vs 시중은행 주담대 비교 →</h2><p>정책대출 3종과 시중은행 주담대의 소득·집값 상한, DTI vs 스트레스 DSR 차이, 3억원 대출 시 금리별 총이자를 비교했습니다.</p></a>
-    <a class="tool" data-cat="limit" href="/guide/rate-type-limit/"><span class="tool-tag">대출 한도·DSR</span><h2>변동형 vs 혼합형 vs 주기형 vs 고정형, 대출 한도 차이 →</h2><p>같은 연봉이라도 금리 유형에 따라 스트레스 금리가 달라 주담대 한도가 최대 1억원 넘게 차이 나는 이유를 계산했습니다.</p></a>
-    <a class="tool" data-cat="limit" href="/guide/credit-loan-dsr/"><span class="tool-tag">대출 한도·DSR</span><h2>신용대출이 주담대 한도를 얼마나 줄일까 →</h2><p>신용대출과 마이너스통장이 원금 5년 분할로 계산되어 1천만원당 주담대 한도를 약 3,200만원 줄이는 원리와 금액별 감소표를 봅니다.</p></a>
-    <a class="tool" data-cat="limit" href="/guide/car-card-student-loan-dsr/"><span class="tool-tag">대출 한도·DSR</span><h2>자동차 할부·카드론·학자금 대출이 주담대 한도를 줄이는 폭 →</h2><p>같은 3천만원 잔액이라도 카드론·자동차 할부금융·학자금 대출별로 깎이는 주담대 한도와 1천만원 상환 시 회복 배수를 정리했습니다.</p></a>
-    <a class="tool" data-cat="limit" href="/guide/what-limits-your-loan/"><span class="tool-tag">대출 한도·DSR</span><h2>내 주담대 한도를 막는 건 LTV일까 DSR일까 →</h2><p>연소득 5천만원~1억 5천만원, 집값 4억~16억원별로 최대 한도와 그 한도를 정한 기준(LTV·DSR·금액 상한)을 계산했습니다.</p></a>
-    <a class="tool" data-cat="limit" href="/guide/mortgage-glossary/"><span class="tool-tag">기초·용어</span><h2>주택담보대출 용어 사전: LTV·DSR·스트레스 금리부터 방공제·채권최고액까지 →</h2><p>주담대 상담과 서류에 나오는 용어 40여 개를 서울 7억원 아파트 예시 숫자 하나로 이어서 쉽게 풀이했습니다.</p></a>
+    <h2 class="guide-group" data-cat="limit">얼마까지 빌릴 수 있을까?</h2>
+    <a class="tool" data-cat="limit" href="/guide/dsr-limit-by-income/"><span class="tool-tag">대출 한도·DSR</span><h3>연봉별 주담대 한도표 (2026년 12월, 스트레스 DSR 반영)</h3><p class="tool-num">3억 5,072만원</p><p>연봉 7천만원, 수도권 변동형 한도</p></a>
+    <a class="tool" data-cat="limit" href="/guide/dual-income-dsr/"><span class="tool-tag">대출 한도·DSR</span><h3>맞벌이 부부 소득 합산 시 주담대 한도표와 주의할 점</h3><p class="tool-num">4억 5,092만원</p><p>연봉 5천+4천 부부 합산 한도 (혼자면 2억 5,051만원)</p></a>
+    <a class="tool" data-cat="limit" href="/guide/self-employed-freelancer-income/"><span class="tool-tag">대출 한도·DSR</span><h3>자영업자·프리랜서 주담대 소득 인정 방식과 한도 계산</h3><p class="tool-num">2억 5,051만원</p><p>매출 1억원, 경비 50%일 때 주담대 한도</p></a>
+    <a class="tool" data-cat="limit" href="/guide/first-time-buyer-benefits/"><span class="tool-tag">생애최초·정책</span><h3>생애최초 주택 구입 혜택 총정리 — LTV 70~80%와 취득세 200만원 감면</h3><p class="tool-num">+2억 1,000만원</p><p>규제지역 7억·연봉 1억, 생애최초로 늘어나는 대출</p></a>
+    <a class="tool" data-cat="limit" href="/guide/gov-loan-vs-bank-mortgage/"><span class="tool-tag">생애최초·정책</span><h3>디딤돌·신생아특례·보금자리론 vs 시중은행 주담대 비교</h3><p class="tool-num">2,636만원</p><p>3억을 은행 4.3% 대신 2.5%로 받으면 5년간 덜 내는 이자</p></a>
+    <a class="tool" data-cat="limit" href="/guide/rate-type-limit/"><span class="tool-tag">대출 한도·DSR</span><h3>변동형 vs 혼합형 vs 주기형 vs 고정형, 대출 한도 차이</h3><p class="tool-num">4억 2,493만원</p><p>연봉 7천만원, 주기형 한도 (변동형 3억 5,072만원)</p></a>
+    <a class="tool" data-cat="limit" href="/guide/credit-loan-dsr/"><span class="tool-tag">대출 한도·DSR</span><h3>신용대출이 주담대 한도를 얼마나 줄일까</h3><p class="tool-num">3,194만원</p><p>신용대출 1천만원마다 줄어드는 주담대 한도</p></a>
+    <a class="tool" data-cat="limit" href="/guide/car-card-student-loan-dsr/"><span class="tool-tag">대출 한도·DSR</span><h3>자동차 할부·카드론·학자금 대출이 주담대 한도를 줄이는 폭</h3><p class="tool-num">1억 5,411만원</p><p>카드론 3천만원(3년)이 줄이는 주담대 한도</p></a>
+    <a class="tool" data-cat="limit" href="/guide/what-limits-your-loan/"><span class="tool-tag">대출 한도·DSR</span><h3>내 주담대 한도를 막는 건 LTV일까 DSR일까</h3><p class="tool-num">3.51억원</p><p>수도권 8억 아파트, 연봉 7천만원 한도 (DSR에 막힘)</p></a>
+    <a class="tool" data-cat="limit" href="/guide/mortgage-glossary/"><span class="tool-tag">기초·용어</span><h3>주택담보대출 용어 사전: LTV·DSR·스트레스 금리부터 방공제·채권최고액까지</h3><p class="tool-num">3억 5,072만원</p><p>서울 7억·연봉 7천만원의 한도로 배우는 용어 40여 개</p></a>
 
-    <a class="tool" data-cat="cash" href="/guide/cash-for-700m-apartment/"><span class="tool-tag">필요 현금·부대비용</span><h2>7억 아파트, 현금은 실제로 얼마 있어야 할까 →</h2><p>7억원 아파트를 살 때 필요한 현금을 규제지역·수도권·지방, 연소득 5천·7천·1억원별로 계산했습니다.</p></a>
-    <a class="tool" data-cat="cash" href="/guide/cash-by-house-price/"><span class="tool-tag">필요 현금·부대비용</span><h2>5억·9억·12억 아파트, 필요한 현금은 얼마일까 →</h2><p>매매가별 필요 현금을 지역·연소득별로 계산하고 보유 현금으로 살 수 있는 최대 매매가를 역산했습니다.</p></a>
-    <a class="tool" data-cat="cash" href="/guide/payment-schedule-cash-flow/"><span class="tool-tag">필요 현금·부대비용</span><h2>계약금·중도금·잔금 일정별 자금 흐름표 →</h2><p>날짜별로 필요한 현금과 중도금을 신용대출로 메우면 잔금일 주담대 한도가 얼마나 줄어드는지 계산했습니다.</p></a>
-    <a class="tool" data-cat="cash" href="/guide/acquisition-cost-by-price/"><span class="tool-tag">필요 현금·부대비용</span><h2>집값별 취득세·부대비용 표 (3억~15억) →</h2><p>아파트 매매가 3억~15억원별 취득세·지방교육세·중개보수·인지세·채권 비용 합계와 6억~9억 구간 비율 상승을 정리했습니다.</p></a>
-    <a class="tool" data-cat="cash" href="/guide/multi-home-acquisition-tax/"><span class="tool-tag">세금·부대비용</span><h2>일시적 2주택·다주택 취득세: 중과세율표와 처분기한 2년·3년 →</h2><p>주택 수·조정대상지역별 8%·12% 중과세율과 집값별 세액 차이, 2026년 10월부터 조정대상지역끼리 2년으로 줄어든 일시적 2주택 처분기한을 정리했습니다.</p></a>
-    <a class="tool" data-cat="cash" href="/guide/first-year-holding-tax/"><span class="tool-tag">세금·부대비용</span><h2>집 산 첫해 보유세: 공시가격별 재산세·종부세와 6월 1일 기준 →</h2><p>공시가격 3억~20억원별 첫해 재산세·종부세, 6월 1일 잔금일 차이, 2027년 1주택 특례가 끝날 때의 세액과 공동명의 종부세를 계산했습니다.</p></a>
-    <a class="tool" data-cat="cash" href="/guide/mortgage-interest-deduction/"><span class="tool-tag">세금·부대비용</span><h2>주담대 이자 소득공제: 요건과 한도 2,000만원, 대출금액별 절세액 →</h2><p>기준시가 6억원 이하·등기 3개월 내 차입·연말 1주택 세대주 요건과 고정금리·비거치식별 한도, 대출 2억~5억원의 세율별 절세액을 계산했습니다.</p></a>
-    <a class="tool" data-cat="cash" href="/guide/registration-cost-housing-bond/"><span class="tool-tag">필요 현금·부대비용</span><h2>아파트 등기 비용: 국민주택채권 할인·등기신청수수료·법무사 보수 →</h2><p>공시가격별 국민주택채권 즉시매도 할인비용과 등기 공과금 실비, 셀프 등기로 아낄 수 있는 항목을 정리했습니다.</p></a>
-    <a class="tool" data-cat="cash" href="/guide/brokerage-fee-by-price/"><span class="tool-tag">필요 현금·부대비용</span><h2>아파트 중개보수(복비) 요율표와 집값별 금액 →</h2><p>주택 매매 중개보수 상한 요율표와 매매가 1억~30억원별 중개보수를 부가세 포함 기준으로 계산했습니다.</p></a>
+    <h2 class="guide-group" data-cat="cash">현금은 얼마나 필요할까?</h2>
+    <a class="tool" data-cat="cash" href="/guide/cash-for-700m-apartment/"><span class="tool-tag">필요 현금·부대비용</span><h3>7억 아파트, 현금은 실제로 얼마 있어야 할까</h3><p class="tool-num">3억 6,691만원</p><p>연봉 7천만원이 서울 7억 아파트를 살 때</p></a>
+    <a class="tool" data-cat="cash" href="/guide/cash-by-house-price/"><span class="tool-tag">필요 현금·부대비용</span><h3>5억·9억·12억 아파트, 필요한 현금은 얼마일까</h3><p class="tool-num">3.67억원</p><p>연봉 7천만원이 수도권 7억 아파트를 살 때</p></a>
+    <a class="tool" data-cat="cash" href="/guide/payment-schedule-cash-flow/"><span class="tool-tag">필요 현금·부대비용</span><h3>계약금·중도금·잔금 일정별 자금 흐름표</h3><p class="tool-num">2억 8,000만원</p><p>7억 아파트, 중도금 30%면 대출 전에 낼 현금</p></a>
+    <a class="tool" data-cat="cash" href="/guide/acquisition-cost-by-price/"><span class="tool-tag">필요 현금·부대비용</span><h3>집값별 취득세·부대비용 표 (3억~15억)</h3><p class="tool-num">1,763만원</p><p>7억 아파트를 살 때 집값 말고 더 드는 돈</p></a>
+    <a class="tool" data-cat="cash" href="/guide/multi-home-acquisition-tax/"><span class="tool-tag">세금·부대비용</span><h3>일시적 2주택·다주택 취득세: 중과세율표와 처분기한 2년·3년</h3><p class="tool-num">+4,590만원</p><p>9억 아파트, 취득세 8% 중과로 늘어나는 세금</p></a>
+    <a class="tool" data-cat="cash" href="/guide/first-year-holding-tax/"><span class="tool-tag">세금·부대비용</span><h3>집 산 첫해 보유세: 공시가격별 재산세·종부세와 6월 1일 기준</h3><p class="tool-num">151만원</p><p>공시가격 9억 1주택, 첫해 보유세 (2026년 기준)</p></a>
+    <a class="tool" data-cat="cash" href="/guide/mortgage-interest-deduction/"><span class="tool-tag">세금·부대비용</span><h3>주담대 이자 소득공제: 요건과 한도 2,000만원, 대출금액별 절세액</h3><p class="tool-num">314만원</p><p>3억 대출, 세율 24%일 때 첫해 절세액</p></a>
+    <a class="tool" data-cat="cash" href="/guide/registration-cost-housing-bond/"><span class="tool-tag">필요 현금·부대비용</span><h3>아파트 등기 비용: 국민주택채권 할인·등기신청수수료·법무사 보수</h3><p class="tool-num">192만원</p><p>서울 7억 아파트 등기 고정비 (법무사 보수 제외)</p></a>
+    <a class="tool" data-cat="cash" href="/guide/brokerage-fee-by-price/"><span class="tool-tag">필요 현금·부대비용</span><h3>아파트 중개보수(복비) 요율표와 집값별 금액</h3><p class="tool-num">280만원</p><p>7억 아파트 중개보수 상한 (부가세 별도)</p></a>
 
-    <a class="tool" data-cat="repay" href="/guide/refinance-rate-gap/"><span class="tool-tag">중도상환·대환</span><h2>대환대출, 금리가 몇 %p 낮아야 이득일까 →</h2><p>주담대를 갈아탈 때 금리 차이별 월 납입 감소, 중도상환수수료·부대비용 회수 기간, 남은 기간 순이득을 계산했습니다.</p></a>
-    <a class="tool" data-cat="repay" href="/guide/prepayment-fee-by-month/"><span class="tool-tag">중도상환·대환</span><h2>중도상환수수료, 경과 개월별 표와 언제 갚아야 이득인가 →</h2><p>대출 3억원 중 1억원을 1개월~3년 뒤에 갚을 때 수수료와 줄어드는 이자, 면제까지 기다릴 때 손해인 이유를 계산했습니다.</p></a>
-    <a class="tool" data-cat="repay" href="/guide/prepay-vs-deposit/"><span class="tool-tag">중도상환·대환</span><h2>여윳돈 1천만원, 주담대 중도상환 vs 예금 (세후 비교) →</h2><p>1천만원으로 대출을 갚을 때 줄어드는 이자와 예금 세후 이자를 1년·3년·5년으로 비교했습니다.</p></a>
+    <h2 class="guide-group" data-cat="repay">미리 갚을까, 갈아탈까?</h2>
+    <a class="tool" data-cat="repay" href="/guide/refinance-rate-gap/"><span class="tool-tag">중도상환·대환</span><h3>대환대출, 금리가 몇 %p 낮아야 이득일까</h3><p class="tool-num">10개월</p><p>금리를 0.5%p 낮추면 갈아탄 비용을 되찾는 기간</p></a>
+    <a class="tool" data-cat="repay" href="/guide/prepayment-fee-by-month/"><span class="tool-tag">중도상환·대환</span><h3>중도상환수수료, 경과 개월별 표와 언제 갚아야 이득인가</h3><p class="tool-num">40만원</p><p>1억을 12개월차에 갚을 때 수수료 (요율 0.6%)</p></a>
+    <a class="tool" data-cat="repay" href="/guide/prepay-vs-deposit/"><span class="tool-tag">중도상환·대환</span><h3>여윳돈 1천만원, 주담대 중도상환 vs 예금 (세후 비교)</h3><p class="tool-num">37만 6,399원</p><p>1천만원을 갚으면 1년 동안 얻는 돈 (대출 4.0%)</p></a>
 
-    <a class="tool" data-cat="rate" href="/guide/amortization-vs-equal-principal/"><span class="tool-tag">금리·기간·방식 비교</span><h2>원리금균등 vs 원금균등, 총이자와 월 상환액 비교 →</h2><p>대출 3억원·30년·연 4%를 두 방식으로 갚을 때 총이자, 연차별 상환액, 원금균등의 DSR 한도 감소 폭을 비교했습니다.</p></a>
-    <a class="tool" data-cat="rate" href="/guide/rate-rise-monthly-payment/"><span class="tool-tag">금리·기간·방식 비교</span><h2>금리 1%p 오르면 월 상환액은 얼마나 늘까 →</h2><p>대출 1억~6억원, 금리 3.0%~5.5%별 월 상환액과 금리가 0.25%p·1%p 오를 때 늘어나는 부담을 정리했습니다.</p></a>
-    <a class="tool" data-cat="rate" href="/guide/cofix-bank-bond-rate/"><span class="tool-tag">금리·기간·방식 비교</span><h2>COFIX·은행채 금리와 내 주담대 금리 →</h2><p>코픽스와 은행채 5년물 지표가 움직일 때 내 월 상환액이 바뀌는 시점과 우대금리의 실제 무게를 계산했습니다.</p></a>
-    <a class="tool" data-cat="rate" href="/guide/loan-term-30-vs-40/"><span class="tool-tag">금리·기간·방식 비교</span><h2>주담대 30년 vs 40년, 한도와 총이자는 얼마나 달라질까 →</h2><p>대출 기간 20년~40년별 월 상환액, 총이자, DSR 한도를 계산하고 40년 만기가 도움 되는 경우를 정리했습니다.</p></a>
-    <a class="tool" data-cat="rate" href="/guide/rate-type-interest-paths/"><span class="tool-tag">금리·기간·방식 비교</span><h2>고정·변동·혼합형 주담대, 금리 경로별 총이자 비교 →</h2><p>변동형·5년 혼합형·고정형으로 받았을 때 금리가 유지·상승·하락하는 경로별 월 상환액과 30년 총이자를 계산했습니다.</p></a>
+    <h2 class="guide-group" data-cat="rate">금리와 기간, 무엇을 고를까?</h2>
+    <a class="tool" data-cat="rate" href="/guide/amortization-vs-equal-principal/"><span class="tool-tag">금리·기간·방식 비교</span><h3>원리금균등 vs 원금균등, 총이자와 월 상환액 비교</h3><p class="tool-num">3,511만원</p><p>3억을 30년 빌릴 때 원금균등이 덜 내는 이자</p></a>
+    <a class="tool" data-cat="rate" href="/guide/rate-rise-monthly-payment/"><span class="tool-tag">금리·기간·방식 비교</span><h3>금리 1%p 오르면 월 상환액은 얼마나 늘까</h3><p class="tool-num">월 17만 8,219원</p><p>3억 대출, 금리가 4%에서 5%로 오르면 더 내는 돈</p></a>
+    <a class="tool" data-cat="rate" href="/guide/cofix-bank-bond-rate/"><span class="tool-tag">금리·기간·방식 비교</span><h3>COFIX·은행채 금리와 내 주담대 금리</h3><p class="tool-num">월 4만 4천원</p><p>3억 대출, 금리가 0.25%p 오르면 더 내는 돈</p></a>
+    <a class="tool" data-cat="rate" href="/guide/loan-term-30-vs-40/"><span class="tool-tag">금리·기간·방식 비교</span><h3>주담대 30년 vs 40년, 한도와 총이자는 얼마나 달라질까</h3><p class="tool-num">8,622만원</p><p>3억을 30년 대신 40년 동안 갚으면 더 내는 이자</p></a>
+    <a class="tool" data-cat="rate" href="/guide/rate-type-interest-paths/"><span class="tool-tag">금리·기간·방식 비교</span><h3>고정·변동·혼합형 주담대, 금리 경로별 총이자 비교</h3><p class="tool-num">3억 3,214만원</p><p>금리가 2%p 오를 때 변동형 총이자 (고정형 2억 4,082만원)</p></a>
   </div>
 
   <div class="calc-cta">
@@ -104,7 +108,7 @@
 <script>
 (function () {
   const chips = document.querySelectorAll('.filter-chip');
-  const items = document.querySelectorAll('#guide-list .tool');
+  const items = document.querySelectorAll('#guide-list > *');
   chips.forEach((chip) => {
     chip.addEventListener('click', () => {
       const cat = chip.dataset.cat;

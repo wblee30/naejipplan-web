@@ -537,3 +537,36 @@ body.wide-page .calc-menu-list a:hover, body.wide-page .calc-menu-list a:focus-v
   .tools.home-calcs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .guide-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+
+/* ---------- 가이드: 핵심 숫자·막대그래프·목차 ---------- */
+a.tool .tool-num, .key-num { margin: 8px 0 2px; color: var(--brand); font-size: 25px; font-weight: 800; line-height: 1.25; letter-spacing: -.02em; }
+.guide-group { grid-column: 1 / -1; margin: 24px 0 0; }
+.guide-group:first-child { margin-top: 4px; }
+.key-chart { margin: 0 0 20px; padding: 20px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); }
+.key-cap { margin: 0; color: var(--muted); font-size: 15px; }
+.key-num { margin: 2px 0 16px; font-size: 32px; }
+.key-chart figcaption { margin-bottom: 8px; font-size: 14px; font-weight: 700; }
+.key-chart ul { margin: 0; padding: 0; list-style: none; }
+.key-chart li { display: grid; grid-template-columns: 124px minmax(0, 1fr) 108px; gap: 10px; align-items: center; margin: 0; padding: 5px 0; font-size: 14px; }
+.key-chart i { height: 16px; border-radius: 4px; background: linear-gradient(var(--bar), var(--bar)) no-repeat 0 / var(--w) 100%, var(--bar-track); }
+.key-chart .on i { background: linear-gradient(var(--brand), var(--brand)) no-repeat 0 / var(--w) 100%, var(--bar-track); }
+.key-chart b { text-align: right; font-weight: 600; white-space: nowrap; }
+.key-chart .on span, .key-chart .on b { color: var(--brand); font-weight: 800; }
+.guide-body h2[id] { scroll-margin-top: 16px; }
+.guide-side { display: none; }
+@media (max-width: 520px) {
+  .key-chart { padding: 16px; }
+  .key-num { font-size: 28px; }
+  .key-chart li { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; }
+  .key-chart i { grid-row: 2; grid-column: 1 / -1; height: 10px; }
+}
+@media (min-width: 900px) {
+  .guide-body { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 48px; align-items: start; }
+  .guide-side { display: block; position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow-y: auto; margin-top: 32px; }
+  .guide-side nav { margin-bottom: 14px; padding: 16px 18px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); }
+  .guide-side nav p { margin: 0 0 6px; font-size: 14px; font-weight: 700; }
+  .guide-side ol { margin: 0; padding: 0; list-style: none; }
+  .guide-side li a { display: block; padding: 5px 0; color: var(--muted); font-size: 13.5px; line-height: 1.45; text-decoration: none; }
+  .guide-side li a:hover { color: var(--brand); }
+  .guide-side .calc-cta-btn { display: block; text-align: center; }
+}

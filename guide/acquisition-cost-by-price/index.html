@@ -26,25 +26,51 @@
 <script src="https://js.sentry-cdn.com/4053a848ef516e303157228a12fbc8f0.min.js" crossorigin="anonymous"></script>
 <script src="/js/site-app.js" defer></script>
 </head>
-<body>
+<body class="wide-page">
 <header class="site">
   <div class="bar">
     <a class="logo" href="/">내집플랜</a>
-    <nav><a href="/#tools">계산기</a><a href="/guide/">가이드</a><a href="/about/">소개</a></nav>
+    <nav>
+      <details class="calc-menu">
+        <summary>계산기</summary>
+        <div class="calc-menu-list">
+          <a href="/stress-dsr/">스트레스 DSR 한도</a>
+          <a href="/loan/">대출 이자·월 상환액</a>
+          <a href="/acquisition-cost/">취득세·부대비용</a>
+          <a href="/prepayment/">중도상환수수료</a>
+          <a href="/refinance/">대환대출 손익</a>
+        </div>
+      </details>
+      <a href="/guide/">가이드</a><a href="/about/">소개</a>
+    </nav>
   </div>
 </header>
 
 <main class="wrap">
+  <div class="guide-body">
+  <article>
   <p class="crumb"><a href="/guide/">가이드</a></p>
   <h1>집값별 취득세·부대비용 표 (3억~15억)</h1>
   <p class="note">2026년 12월 세율 기준 · 작성 2026.10.31 · 갱신 2026.12.23 · 내집플랜</p>
 
   <p class="lead">아파트를 살 때는 매매가 말고도 취득세, 중개보수, 인지세, 채권 비용을 현금으로 따로 준비해야 합니다. 이 돈은 주택담보대출로 빌릴 수 없어서, 자금 계획에서 빠뜨리면 잔금 직전에 수천만원이 모자랄 수 있습니다. 매매가별로 얼마가 드는지 계산했습니다.</p>
+  <figure class="key-chart">
+    <p class="key-cap">7억 아파트를 살 때 집값 말고 더 드는 돈</p>
+    <p class="key-num">1,763만원</p>
+    <figcaption>매매가별 부대비용</figcaption>
+    <ul>
+      <li><span>5억</span><i style="--w:24.4%" aria-hidden="true"></i><b>895만원</b></li>
+      <li><span>6억</span><i style="--w:29.2%" aria-hidden="true"></i><b>1,071만원</b></li>
+      <li class="on"><span>7억</span><i style="--w:48.1%" aria-hidden="true"></i><b>1,763만원</b></li>
+      <li><span>8억</span><i style="--w:70.7%" aria-hidden="true"></i><b>2,593만원</b></li>
+      <li><span>9억</span><i style="--w:100.0%" aria-hidden="true"></i><b>3,669만원</b></li>
+    </ul>
+  </figure>
   <div class="card assume">
     <p><b>계산 조건</b> — 무주택자 또는 1주택자의 유상취득 일반 세율, 전용면적 85㎡ 이하, 중개보수는 상한 요율(부가세 별도), 국민주택채권은 매매가의 약 0.26%를 할인 매도 비용으로 어림. 법무사 수수료와 이사비는 빠져 있습니다.</p>
   </div>
 
-  <h2>매매가별 부대비용</h2>
+  <h2 id="s1">매매가별 부대비용</h2>
   <div class="card">
     <table>
       <thead><tr><th>매매가</th><th class="num">취득세율</th><th class="num">취득세+<br>지방교육세</th><th class="num">중개보수<br>상한</th><th class="num">인지세·<br>채권</th><th class="num">합계<br>(매매가 대비)</th></tr></thead>
@@ -68,14 +94,14 @@
     <div class="calc-cta-text"><b>내 매매가·85㎡ 초과·생애최초 감면까지 반영</b> — 조건을 체크해 등기 전 준비할 정확한 부대비용을 계산하세요.</div>
     <a class="calc-cta-btn" href="/acquisition-cost/?price=75000&amp;first=1">취득세·부대비용 계산 →</a>
   </div>
-  <h2>6억~9억 구간에서 부대비용이 빠르게 늘어나는 이유</h2>
+  <h2 id="s2">6억~9억 구간에서 부대비용이 빠르게 늘어나는 이유</h2>
   <p>1주택 취득세율은 6억원 이하 1%, 9억원 초과 3%이고, 그 사이는 매매가에 따라 조금씩 올라갑니다. 계산식은 <b>(매매가 × 2/3억 − 3)%</b>로, 7억이면 1.67%, 7억 5천만원이면 2%, 8억이면 2.33%입니다. 세율이 오르는 동시에 세율을 곱하는 매매가도 커지므로, 이 구간에서는 취득세가 매매가보다 훨씬 빠르게 늘어납니다. 지방교육세는 취득세율의 10분의 1이라 같은 비율로 따라 오릅니다.</p>
 
-  <h2>9억 경계, 실제로 얼마나 차이 날까</h2>
+  <h2 id="s3">9억 경계, 실제로 얼마나 차이 날까</h2>
   <p>"9억이 넘으면 세금이 확 뛴다"는 말이 있지만, 2020년부터 6억~9억 구간 세율이 매매가에 따라 오르도록 바뀌어 9억 경계에서 취득세가 갑자기 뛰지는 않습니다. 8억 9,900만원과 9억원의 취득세·지방교육세 차이는 약 13만원입니다.</p>
   <p>다만 부대비용 합계는 약 100만원(3,565만 → 3,669만) 늘어나는데, 대부분 <b>중개보수 상한 요율</b>이 9억원부터 0.4%에서 0.5%로 오르기 때문입니다. 중개보수는 상한 요율 안에서 중개사와 협의해 정하므로, 이 경계에 걸린 매물이라면 계약 전에 요율을 미리 이야기해 두는 편이 좋습니다.</p>
 
-  <h2>85㎡ 초과와 생애최초 감면</h2>
+  <h2 id="s4">85㎡ 초과와 생애최초 감면</h2>
   <div class="card">
     <table>
       <thead><tr><th>매매가</th><th class="num">85㎡ 이하</th><th class="num">85㎡ 초과</th><th class="num">생애최초<br>(85㎡ 이하)</th></tr></thead>
@@ -93,7 +119,7 @@
     <li><b>생애최초</b> — 본인과 배우자가 집을 산 적이 없다면, 취득가 12억원 이하 주택의 취득세를 최대 200만원까지 감면받습니다(2028년 말까지). 인구감소지역 주택과 일부 소형주택은 한도가 300만원입니다. 12억원을 넘으면 감면이 없습니다. 거주할 목적으로 사야 하며, 취득일부터 3년 안에 팔거나 임대하면 감면받은 세금이 추징됩니다(<a href="/guide/first-time-buyer-benefits/">자격과 추징 요건</a>).</li>
   </ul>
 
-  <h2>자금 계획에서 놓치기 쉬운 점</h2>
+  <h2 id="s5">자금 계획에서 놓치기 쉬운 점</h2>
   <ol>
     <li><b>부대비용은 현금으로</b> — LTV는 집값을 기준으로 정해지고, 부대비용을 위한 대출은 따로 없습니다. 필요한 현금은 "매매가 − 대출 + 부대비용"으로 잡으세요.</li>
     <li><b>취득세는 잔금 때 낸다</b> — 취득일(보통 잔금일)부터 60일 안에 신고·납부해야 하지만, 소유권 이전 등기를 하려면 먼저 내야 해서 대부분 잔금 당일에 냅니다.</li>
@@ -102,7 +128,7 @@
   </ol>
   <p><a href="/acquisition-cost/?price=70000&amp;own=25000">취득세·부대비용 계산기</a>에 매매가와 자기자본을 넣으면 항목별 금액과 필요한 대출액까지 계산되고, 이어서 <a href="/stress-dsr/">스트레스 DSR 계산기</a>로 그 금액을 빌릴 수 있는지 확인할 수 있습니다.</p>
 
-  <h2>자주 묻는 질문</h2>
+  <h2 id="s6">자주 묻는 질문</h2>
   <details class="faq">
     <summary>취득세는 매매가 기준인가요, 공시가격 기준인가요?</summary>
     <p>매매로 사는 경우 실제 거래가격(계약서 금액)이 기준입니다. 공시가격(시가표준액)은 국민주택채권 매입액을 정할 때 쓰여, 이 글은 채권 비용을 매매가 비율로 어림했습니다. 공시가격으로 정확히 계산하는 방법은 <a href="/guide/registration-cost-housing-bond/">아파트 등기 비용과 국민주택채권</a>을 보세요.</p>
@@ -116,7 +142,7 @@
     <p>아닙니다. 표의 요율은 받을 수 있는 최대치이고 실제 금액은 중개사와 협의해 정합니다. 계약 전에 요율을 정해 두면 잔금 때 다툼을 줄일 수 있습니다.</p>
   </details>
 
-  <h2>근거</h2>
+  <h2 id="s7">근거</h2>
   <ul class="note">
     <li>취득세율·지방교육세: <a href="https://www.law.go.kr/법령/지방세법">지방세법</a> 제11조·제151조, 생애최초 감면: <a href="https://www.law.go.kr/법령/지방세특례제한법">지방세특례제한법</a> 제36조의3</li>
     <li>중개보수 상한 요율: <a href="https://www.law.go.kr/법령/공인중개사법시행규칙">공인중개사법 시행규칙</a> 제20조</li>
@@ -136,6 +162,24 @@
     <a class="tool" href="/guide/cash-for-700m-apartment/"><h2>7억 아파트, 현금은 실제로 얼마 있어야 할까 →</h2><p>7억원 아파트를 살 때 필요한 현금을 규제지역·수도권·지방, 연소득 5천·7천·1억원별로 계산했습니다. 대출 한도, 취득세 등 부대비용, 월 상환액까지 한 표로 보고, 규제지역에서 연봉이 높으면 오히려 대출이 줄어드는 경우도 설명합니다.</p></a>
     <a class="tool" href="/guide/dsr-limit-by-income/"><h2>연봉별 주담대 한도표 (2026년 12월, 스트레스 DSR 반영) →</h2><p>연소득 3천만원부터 1억2천만원까지, 스트레스 DSR을 반영한 주택담보대출 최대 한도를 수도권·지방, 변동·혼합형별로 정리했습니다. 집값에 따라 한도가 LTV에서 막히는 경우도 함께 봅니다.</p></a>
     <a class="tool" href="/guide/refinance-rate-gap/"><h2>대환대출, 금리가 몇 %p 낮아야 이득일까 →</h2><p>주담대를 갈아탈 때 금리 차이별 월 납입 감소, 중도상환수수료·부대비용 회수 기간, 남은 기간 순이득을 계산했습니다. 대출 경과 기간과 잔액에 따라 기준이 어떻게 달라지는지, 만기를 늘리면 왜 손해가 될 수 있는지도 봅니다.</p></a>
+  </div>
+
+  </article>
+  <aside class="guide-side">
+    <nav aria-label="목차">
+      <p>이 글의 순서</p>
+      <ol>
+        <li><a href="#s1">매매가별 부대비용</a></li>
+        <li><a href="#s2">6억~9억 구간에서 부대비용이 빠르게 늘어나는 이유</a></li>
+        <li><a href="#s3">9억 경계, 실제로 얼마나 차이 날까</a></li>
+        <li><a href="#s4">85㎡ 초과와 생애최초 감면</a></li>
+        <li><a href="#s5">자금 계획에서 놓치기 쉬운 점</a></li>
+        <li><a href="#s6">자주 묻는 질문</a></li>
+        <li><a href="#s7">근거</a></li>
+      </ol>
+    </nav>
+    <a class="calc-cta-btn" href="/acquisition-cost/?price=75000&amp;first=1">취득세·부대비용 계산 →</a>
+  </aside>
   </div>
 
   <footer class="site">
